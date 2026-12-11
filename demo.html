@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ফ্রি ডেমো ড্যাশবোর্ড — প্রস্তুতি</title>
-  <meta name="description" content="প্রস্তুতির ফ্রি ডেমো ড্যাশবোর্ড: বাংলা, ইংরেজি ও ICT নমুনা পাঠ, কুইজ ও AI টিউটর ঘুরে দেখুন।" />
+  <title>স্টাডি ককপিট — প্রস্তুতি ফ্রি ডেমো</title>
+  <meta name="description" content="প্রস্তুতি স্টাডি ককপিট: আজকের লক্ষ্য, পড়ার শিডিউল, বাংলা-ইংরেজি-ICT নমুনা পাঠ ও AI টিউটর।" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,356 +24,1017 @@
     })();
   </script>
 </head>
-<body class="demo-body">
-  <!-- Top Bar -->
-  <header class="demo-header">
-    <div class="container demo-header-inner">
-      <a href="index.html" class="brand" aria-label="প্রস্তুতি হোম">
-        <span class="brand-mark" aria-hidden="true">
-          <i data-lucide="book-open"></i>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">প্রস্তুতি</span>
-          <span class="brand-tagline">ফ্রি ডেমো ড্যাশবোর্ড</span>
-        </span>
-      </a>
+<body class="cockpit-body">
+  <a class="skip-link" href="#cockpitMain">মূল ড্যাশবোর্ডে যান</a>
 
-      <div class="demo-header-actions">
-        <span class="demo-class-pill" id="demoClassPill">
-          <i data-lucide="graduation-cap"></i>
-          <span id="demoClassLabel">HSC</span>
-        </span>
-
-        <button
-          type="button"
-          class="theme-toggle"
-          data-theme-toggle
-          aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন"
-          aria-pressed="false"
-        >
-          <span class="sky-arcs" aria-hidden="true"></span>
-          <span class="sky-clouds" aria-hidden="true">
-            <span class="c-back c1"></span>
-            <span class="c2"></span>
-            <span class="c3"></span>
-            <span class="c4"></span>
-            <span class="c5"></span>
+  <div class="sidebar-mobile-overlay" id="sidebarMobileOverlay" aria-hidden="true"></div>
+  <div class="cockpit-shell">
+    <!-- ====================================================================
+         Left Collapsible Sidebar
+         ==================================================================== -->
+    <aside class="cockpit-sidebar" id="cockpitSidebar" aria-label="ড্যাশবোর্ড সাইডবার">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="প্রস্তুতি হোম">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="book-open"></i></span>
+          <span class="brand-text">
+            <span class="brand-name">প্রস্তুতি</span>
+            <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
           </span>
-          <span class="sky-stars" aria-hidden="true">
-            <span class="s1"></span>
-            <span class="s2"></span>
-            <span class="s3"></span>
-            <span class="s4"></span>
-            <span class="s5"></span>
-          </span>
-          <span class="sky-knob" aria-hidden="true">
-            <span class="knob-crater cr1"></span>
-            <span class="knob-crater cr2"></span>
-            <span class="knob-crater cr3"></span>
-          </span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="সাইডবার ছোট করুন">
+          <i data-lucide="panel-left-close"></i>
         </button>
+        <button type="button" class="sidebar-mobile-close" id="sidebarMobileClose" aria-label="মেনু বন্ধ করুন">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
 
-        <a href="index.html" class="btn btn-outline btn-sm">
-          <i data-lucide="arrow-left"></i>
-          <span>হোম</span>
+      <div class="sidebar-scroll">
+        <div class="sidebar-group-title">মূল মেনু</div>
+        <nav class="sidebar-nav" aria-label="প্রধান ড্যাশবোর্ড মেনু">
+          <button type="button" class="sidebar-item is-active" data-view-target="dashboard" data-tooltip="আমার ড্যাশবোর্ড">
+            <i data-lucide="layout-dashboard"></i>
+            <span class="sidebar-label">আমার ড্যাশবোর্ড</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="schedule" data-tooltip="পড়ার শিডিউল">
+            <i data-lucide="calendar-days"></i>
+            <span class="sidebar-label">পড়ার শিডিউল</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="subjects" data-tooltip="আমার বিষয়">
+            <i data-lucide="book-open"></i>
+            <span class="sidebar-label">আমার বিষয়</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="countdown" data-tooltip="পরীক্ষার দিন">
+            <i data-lucide="hourglass"></i>
+            <span class="sidebar-label">পরীক্ষার দিন</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="flashcards" data-tooltip="ফ্ল্যাশ কার্ড">
+            <i data-lucide="layers"></i>
+            <span class="sidebar-label">ফ্ল্যাশ কার্ড</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="mistakes" data-tooltip="ভুলের খাতা">
+            <i data-lucide="file-x-2"></i>
+            <span class="sidebar-label">ভুলের খাতা</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="board" data-tooltip="বোর্ড প্রশ্ন">
+            <i data-lucide="clipboard-check"></i>
+            <span class="sidebar-label">বোর্ড প্রশ্ন</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-group-title">আরও স্মার্ট প্রস্তুতি</div>
+        <nav class="sidebar-nav" aria-label="স্মার্ট টুলস">
+          <button type="button" class="sidebar-item" data-view-target="tutor" data-tooltip="AI টিউটর">
+            <i data-lucide="sparkles"></i>
+            <span class="sidebar-label"><span class="en">AI</span> টিউটর</span>
+            <span class="ai-pill-badge">AI</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="translator" data-tooltip="ভয়েস ট্রান্সলেটর">
+            <i data-lucide="mic"></i>
+            <span class="sidebar-label">ভয়েস ট্রান্সলেটর</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="advice" data-tooltip="পরামর্শ নিন">
+            <i data-lucide="compass"></i>
+            <span class="sidebar-label">পরামর্শ নিন</span>
+          </button>
+          <button type="button" class="sidebar-item" data-view-target="library" data-tooltip="আমার লাইব্রেরি">
+            <i data-lucide="library"></i>
+            <span class="sidebar-label">আমার লাইব্রেরি</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-upgrade-card">
+          <p>পূর্ণ অধ্যায়, সীমাহীন কুইজ ও লাইভ AI পেতে প্ল্যান দেখুন।</p>
+          <a href="pricing.html" class="btn btn-primary btn-sm" style="width: 100%;">প্ল্যান দেখুন</a>
+        </div>
+        <button type="button" class="sidebar-item" data-view-target="about" data-tooltip="ডেমো সম্পর্কে">
+          <i data-lucide="info"></i>
+          <span class="sidebar-label">ডেমো সম্পর্কে</span>
+        </button>
+        <button type="button" class="sidebar-item" data-view-target="settings" data-tooltip="সেটিংস">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-label">সেটিংস</span>
+        </button>
+        <a href="login.html" class="sidebar-item" data-tooltip="লগআউট">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-label">লগআউট</span>
         </a>
       </div>
-    </div>
-  </header>
-
-  <main class="container demo-shell">
-    <!-- Sidebar Navigation -->
-    <aside class="demo-sidebar" aria-label="ডেমো নেভিগেশন">
-      <div class="demo-nav-group-label">সাধারণ</div>
-      <button type="button" class="demo-tab-btn is-active" data-demo-tab="overview">
-        <i data-lucide="layout-dashboard"></i>
-        <span>ড্যাশবোর্ড</span>
-      </button>
-
-      <div class="demo-nav-group-label">বিষয়সমূহ</div>
-      <button type="button" class="demo-tab-btn" data-demo-tab="bangla">
-        <i data-lucide="pen-tool"></i>
-        <span>বাংলা</span>
-      </button>
-      <button type="button" class="demo-tab-btn" data-demo-tab="english">
-        <i data-lucide="languages"></i>
-        <span>ইংরেজি</span>
-      </button>
-      <button type="button" class="demo-tab-btn" data-demo-tab="ict">
-        <i data-lucide="monitor"></i>
-        <span>তথ্য ও যোগাযোগ প্রযুক্তি</span>
-      </button>
-
-      <div class="demo-nav-group-label">সহায়ক টুল</div>
-      <button type="button" class="demo-tab-btn" data-demo-tab="tutor">
-        <i data-lucide="sparkles"></i>
-        <span><span class="en">AI</span> টিউটর</span>
-      </button>
-      <button type="button" class="demo-tab-btn" data-demo-tab="books">
-        <i data-lucide="library"></i>
-        <span>ওয়ান শট বই</span>
-      </button>
     </aside>
 
-    <!-- Panel Container -->
-    <section aria-live="polite">
-      <!-- 1. Overview Dashboard -->
-      <div class="demo-panel is-active" data-demo-panel="overview">
-        <div class="demo-banner">
-          <div>
-            <h1>নতুন সকাল, আজকের ছোট্ট পদক্ষেপ!</h1>
-            <p>পড়ুন · রিভিশন দিন · নিজেকে যাচাই করুন — আপনার আজকের মিশন তৈরি।</p>
-          </div>
-          <button type="button" class="btn btn-white" data-jump-tab="ict">
-            <i data-lucide="play"></i>
-            <span>আজকের পাঠ শুরু করুন</span>
+    <!-- ====================================================================
+         Main Area
+         ==================================================================== -->
+    <div class="cockpit-main-wrap">
+      <!-- Top Bar -->
+      <header class="cockpit-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="mobileSidebarBtn" aria-label="ড্যাশবোর্ড মেনু খুলুন">
+            <i data-lucide="menu"></i>
+          </button>
+          <button type="button" class="topbar-expand-btn" id="topbarExpandBtn" aria-label="সাইডবার খুলুন">
+            <i data-lucide="panel-left-open"></i>
+          </button>
+
+          <button type="button" class="cmd-search-btn" id="cmdSearchBtn" aria-label="দ্রুত খুঁজুন (Ctrl+K)">
+            <span class="cmd-search-left">
+              <i data-lucide="search"></i>
+              <span>পাঠ, ফ্ল্যাশ কার্ড বা প্রশ্ন খুঁজুন...</span>
+            </span>
+            <span class="cmd-kbd">Ctrl+K</span>
           </button>
         </div>
 
-        <div class="demo-stats-grid">
-          <div class="demo-stat-card">
-            <div class="demo-stat-icon feature-icon sky"><i data-lucide="clock"></i></div>
-            <div>
-              <div class="demo-stat-val">৪৫ মি.</div>
-              <div class="demo-stat-lbl">আজকের লক্ষ্য</div>
-            </div>
-          </div>
-          <div class="demo-stat-card">
-            <div class="demo-stat-icon feature-icon emerald"><i data-lucide="check-circle-2"></i></div>
-            <div>
-              <div class="demo-stat-val">১/৩</div>
-              <div class="demo-stat-lbl">মিশন সম্পন্ন</div>
-            </div>
-          </div>
-          <div class="demo-stat-card">
-            <div class="demo-stat-icon feature-icon amber"><i data-lucide="award"></i></div>
-            <div>
-              <div class="demo-stat-val">৮৫%</div>
-              <div class="demo-stat-lbl">গড় কুইজ স্কোর</div>
-            </div>
-          </div>
-          <div class="demo-stat-card">
-            <div class="demo-stat-icon feature-icon indigo"><i data-lucide="flame"></i></div>
-            <div>
-              <div class="demo-stat-val">৫ দিন</div>
-              <div class="demo-stat-lbl">ধারাবাহিকতা</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">আপনার ৩টি মূল বিষয় — সরাসরি শুরু করুন</h2>
-            <a href="login.html" class="btn-link-arrow">অ্যাকাউন্টে সংরক্ষণ করুন <i data-lucide="arrow-right"></i></a>
-          </div>
-          <div class="subjects-grid">
-            <article class="subject-card">
-              <div class="subject-card-top">
-                <div class="subject-icon rose"><i data-lucide="pen-tool"></i></div>
-                <span class="subject-level">নমুনা পাঠ</span>
-              </div>
-              <h3 class="heading-md">বাংলা</h3>
-              <p class="subject-desc">সাহিত্যের ভাব ও ব্যাকরণের বুনিয়াদ—সহজ উদাহরণসহ।</p>
-              <button type="button" class="subject-footer" data-jump-tab="bangla">
-                <span>পাঠ খুলুন</span>
-                <i data-lucide="arrow-right"></i>
+        <div class="topbar-right">
+          <div class="topbar-stream-select">
+            <div class="custom-select" data-custom-select data-name="demoStream">
+              <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="শ্রেণি ও বিভাগ">
+                <span class="custom-select-value">
+                  <i data-lucide="graduation-cap"></i>
+                  <span class="custom-select-text"><span class="en">HSC</span> · বিজ্ঞান</span>
+                </span>
+                <i data-lucide="chevron-down" class="custom-select-chevron"></i>
               </button>
-            </article>
+              <ul class="custom-select-panel" role="listbox" tabindex="-1">
+                <li class="custom-select-option" role="option" data-value="ক্লাস ৮" aria-selected="false">
+                  <span class="option-left"><i data-lucide="book-open"></i><span>ক্লাস ৮</span></span>
+                  <i data-lucide="check" class="option-check"></i>
+                </li>
+                <li class="custom-select-option" role="option" data-value="SSC · বিজ্ঞান" aria-selected="false">
+                  <span class="option-left"><i data-lucide="award"></i><span><span class="en">SSC</span> · বিজ্ঞান</span></span>
+                  <i data-lucide="check" class="option-check"></i>
+                </li>
+                <li class="custom-select-option is-selected" role="option" data-value="HSC · বিজ্ঞান" aria-selected="true">
+                  <span class="option-left"><i data-lucide="graduation-cap"></i><span><span class="en">HSC</span> · বিজ্ঞান</span></span>
+                  <i data-lucide="check" class="option-check"></i>
+                </li>
+                <li class="custom-select-option" role="option" data-value="অনার্স" aria-selected="false">
+                  <span class="option-left"><i data-lucide="sparkles"></i><span>অনার্স</span></span>
+                  <i data-lucide="check" class="option-check"></i>
+                </li>
+              </ul>
+            </div>
+          </div>
 
-            <article class="subject-card">
-              <div class="subject-card-top">
-                <div class="subject-icon mint"><i data-lucide="languages"></i></div>
-                <span class="subject-level">নমুনা পাঠ</span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন" aria-pressed="false">
+            <span class="sky-arcs" aria-hidden="true"></span>
+            <span class="sky-clouds" aria-hidden="true"><span class="c-back c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></span>
+            <span class="sky-stars" aria-hidden="true"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></span>
+            <span class="sky-knob" aria-hidden="true"><span class="knob-crater cr1"></span><span class="knob-crater cr2"></span><span class="knob-crater cr3"></span></span>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="popover-wrap">
+            <button type="button" class="icon-circle-btn" id="notifBtn" aria-label="নোটিফিকেশন">
+              <i data-lucide="bell"></i>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+            <div class="popover-panel" id="notifPanel" role="dialog" aria-label="নোটিফিকেশন তালিকা">
+              <div class="popover-title">নোটিফিকেশন</div>
+              <div class="notif-item"><i data-lucide="sparkles"></i><span>আজকের <span class="en">ICT</span> মিশন আপডেট হয়েছে।</span></div>
+              <div class="notif-item"><i data-lucide="layers"></i><span>২টি ফ্ল্যাশ কার্ড রিভিউর সময় হয়েছে।</span></div>
+            </div>
+          </div>
+
+          <!-- Avatar Menu -->
+          <div class="popover-wrap">
+            <button type="button" class="avatar-btn" id="avatarBtn" aria-label="প্রোফাইল মেনু">অ</button>
+            <div class="popover-panel sm" id="avatarPanel" role="menu">
+              <div class="popover-title">অনিক · ডেমো</div>
+              <button type="button" class="menu-list-btn" data-view-target="dashboard"><i data-lucide="user"></i><span>প্রোফাইল</span></button>
+              <button type="button" class="menu-list-btn" data-view-target="settings"><i data-lucide="settings"></i><span>সেটিংস</span></button>
+              <a href="pricing.html" class="menu-list-btn"><i data-lucide="crown"></i><span>প্ল্যান দেখুন</span></a>
+              <a href="login.html" class="menu-list-btn"><i data-lucide="log-out"></i><span>লগআউট</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Slim Dismissible Demo Mode Banner -->
+      <div class="demo-slim-banner" id="demoSlimBanner">
+        <div class="demo-slim-left">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <span><strong>ডেমো মোড:</strong> আপনার কাজ ব্রাউজারে অস্থায়ীভাবে সংরক্ষিত থাকছে।</span>
+          <button type="button" class="demo-slim-link" data-view-target="about">ডেমো সম্পর্কে</button>
+        </div>
+        <button type="button" class="demo-slim-close" id="demoSlimClose" aria-label="বার্তা বন্ধ করুন">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Main Cockpit Content + Right Insights -->
+      <main class="cockpit-content is-skeleton" id="cockpitMain">
+        <div>
+          <!-- ==============================================================
+               VIEW 1: Dashboard Bento Cockpit
+               ============================================================== -->
+          <div class="cockpit-view is-active" data-cockpit-view="dashboard">
+            <div class="greeting-row">
+              <div>
+                <h1 class="greeting-title" id="greetingTitle">সুপ্রভাত, অনিক!</h1>
+                <p class="greeting-sub">ছোট ছোট ধাপেই তৈরি হয় বড় সাফল্য। আজকের লক্ষ্য পূরণে তৈরি তো?</p>
               </div>
-              <h3 class="heading-md">ইংরেজি</h3>
-              <p class="subject-desc"><span class="en">Grammar Essentials</span> ও <span class="en">MCQ</span> অনুশীলন।</p>
-              <button type="button" class="subject-footer" data-jump-tab="english">
-                <span>পাঠ খুলুন</span>
-                <i data-lucide="arrow-right"></i>
-              </button>
-            </article>
-
-            <article class="subject-card">
-              <div class="subject-card-top">
-                <div class="subject-icon indigo"><i data-lucide="monitor"></i></div>
-                <span class="subject-level">নমুনা পাঠ</span>
+              <div class="streak-chip" id="streakChip">
+                <i data-lucide="flame" aria-hidden="true"></i>
+                <span id="streakCount">৫ দিন পড়ছেন</span>
               </div>
-              <h3 class="heading-md">তথ্য ও যোগাযোগ প্রযুক্তি</h3>
-              <p class="subject-desc">সংখ্যা পদ্ধতি, বাইনারি রূপান্তর ও লজিক গেট।</p>
-              <button type="button" class="subject-footer" data-jump-tab="ict">
-                <span>পাঠ খুলুন</span>
-                <i data-lucide="arrow-right"></i>
+            </div>
+
+            <div class="bento-grid">
+              <!-- HERO "আজকের লক্ষ্য" Card -->
+              <article class="bento-card hero-goal-card col-8" id="heroGoalCard">
+                <span class="hero-goal-shape s1" aria-hidden="true"></span>
+                <span class="hero-goal-shape s2" aria-hidden="true"></span>
+
+                <div class="hero-goal-content">
+                  <div class="hero-goal-pill">
+                    <i data-lucide="target" style="width:14px;height:14px;"></i>
+                    <span>আজকের লক্ষ্য</span>
+                  </div>
+                  <h2 class="hero-goal-title">একটু পড়া। একটু অনুশীলন। অনেকটা আত্মবিশ্বাস।</h2>
+                  <div class="hero-goal-meta">
+                    <span id="heroMissionText">১/৩টি ধাপ সম্পন্ন</span>
+                    <span>আনুমানিক ৫০ মিনিট</span>
+                  </div>
+                  <div class="hero-mission-bar" aria-hidden="true">
+                    <div class="hero-mission-fill" id="heroMissionFill"></div>
+                  </div>
+                  <p class="hero-congrats" id="heroCongrats">অভিনন্দন! আজকের সব লক্ষ্য সফলভাবে সম্পন্ন হয়েছে!</p>
+                  <div class="hero-goal-actions">
+                    <button type="button" class="btn btn-white" data-view-target="ict">
+                      <i data-lucide="play"></i>
+                      <span>পড়া শুরু করুন</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="progress-ring-wrap" aria-label="আজকের অগ্রগতি">
+                  <svg class="progress-ring-svg" viewBox="0 0 112 112">
+                    <circle class="progress-ring-bg" cx="56" cy="56" r="48" />
+                    <circle class="progress-ring-fg" id="heroRingFg" cx="56" cy="56" r="48" />
+                  </svg>
+                  <div class="progress-ring-label">
+                    <div class="progress-ring-pct" id="heroRingPct">৩৩%</div>
+                    <div class="progress-ring-sub">সম্পন্ন</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Exam Countdown Card -->
+              <article class="bento-card countdown-card col-4">
+                <div>
+                  <div class="eyebrow" style="margin-bottom: 0.25rem;">
+                    <i data-lucide="hourglass"></i>
+                    <span>পরীক্ষার কাউন্টডাউন</span>
+                  </div>
+                  <div class="countdown-num gradient-text" id="examDaysNum">১১১ দিন বাকি</div>
+                  <p class="countdown-date-text" id="examDateText">সম্ভাব্য তারিখ: ০১/০৪/২০২৭</p>
+                  <div class="countdown-bar" aria-hidden="true"><div class="countdown-bar-fill"></div></div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="openExamDateModal">
+                  <i data-lucide="calendar"></i>
+                  <span>পরীক্ষার তারিখ বদলান</span>
+                </button>
+              </article>
+
+              <!-- Interactive Task List -->
+              <article class="bento-card col-7">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">আজকের পড়ার তালিকা</h2>
+                    <p class="card-subtitle">টেনে ক্রম বদলান বা চেকবক্সে টিক দিন</p>
+                  </div>
+                  <span class="tutor-badge">শিডিউল</span>
+                </div>
+                <div class="task-list" id="taskList"></div>
+              </article>
+
+              <!-- Weekly Rhythm Bar Chart -->
+              <article class="bento-card col-5">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">এই সপ্তাহের ছন্দ</h2>
+                    <p class="card-subtitle">প্রতিদিনের পড়ার মিনিট</p>
+                  </div>
+                  <span class="trend-pill"><i data-lucide="trending-up"></i>+১২%</span>
+                </div>
+                <div class="chart-box" id="weeklyChart" aria-label="সাপ্তাহিক পড়ার চার্ট"></div>
+              </article>
+
+              <!-- Stats Row (4 mini cards) -->
+              <article class="bento-card col-3">
+                <div class="mini-stat-top">
+                  <span class="mini-stat-label">আজকের পড়া</span>
+                  <span class="trend-pill"><i data-lucide="arrow-up-right"></i></span>
+                </div>
+                <div class="mini-stat-val" id="todayMinutesVal">৪৫ মি.</div>
+                <svg class="sparkline-svg" viewBox="0 0 100 26" fill="none" aria-hidden="true">
+                  <path d="M2 22 L24 16 L45 19 L68 9 L98 4" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </article>
+
+              <article class="bento-card col-3">
+                <div class="mini-stat-top">
+                  <span class="mini-stat-label">পরীক্ষা দিয়েছেন</span>
+                  <span class="trend-pill"><i data-lucide="arrow-up-right"></i>+২টি</span>
+                </div>
+                <div class="mini-stat-val">৬টি</div>
+                <svg class="sparkline-svg" viewBox="0 0 100 26" fill="none" aria-hidden="true">
+                  <path d="M2 20 L30 18 L55 12 L80 14 L98 6" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </article>
+
+              <article class="bento-card col-3">
+                <div class="mini-stat-top">
+                  <span class="mini-stat-label">গড় স্কোর</span>
+                  <span class="trend-pill"><i data-lucide="arrow-up-right"></i>+৪%</span>
+                </div>
+                <div class="mini-stat-val">৮৫%</div>
+                <svg class="sparkline-svg" viewBox="0 0 100 26" fill="none" aria-hidden="true">
+                  <path d="M2 19 L25 21 L50 13 L75 10 L98 5" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </article>
+
+              <article class="bento-card col-3">
+                <div class="mini-stat-top">
+                  <span class="mini-stat-label">ধারাবাহিকতা</span>
+                  <span class="trend-pill"><i data-lucide="flame"></i>সচল</span>
+                </div>
+                <div class="mini-stat-val">৫ দিন</div>
+                <svg class="sparkline-svg" viewBox="0 0 100 26" fill="none" aria-hidden="true">
+                  <path d="M2 22 L35 16 L65 11 L98 5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </article>
+
+              <!-- Continue Learning Card -->
+              <article class="bento-card col-12 continue-card">
+                <div class="continue-cover">ICT</div>
+                <div class="continue-body">
+                  <div class="eyebrow" style="margin-bottom: 0.25rem;">যেখান থেকে শুরু করবেন</div>
+                  <h2 class="card-title">সংখ্যা পদ্ধতি ও কোড — অধ্যায় ৩</h2>
+                  <div class="continue-progress" aria-hidden="true"><div class="continue-progress-fill"></div></div>
+                  <p class="card-subtitle">৬৫% সম্পন্ন · বাইনারি যোগ-বিয়োগ টপিক বাকি</p>
+                </div>
+                <button type="button" class="btn btn-primary" data-view-target="ict">
+                  <span>পড়তে থাকুন</span>
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </article>
+
+              <!-- Your Subjects -->
+              <article class="bento-card col-12">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">আপনার বিষয়গুলো</h2>
+                    <p class="card-subtitle">প্রতিটি বিষয়ের নমুনা পাঠ ও অনুশীলন</p>
+                  </div>
+                  <button type="button" class="btn-link-arrow" data-view-target="subjects">
+                    <span>সব দেখুন</span>
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+
+                <div class="dash-subjects-grid">
+                  <button type="button" class="dash-subject-card" data-view-target="bangla" style="text-align:left;">
+                    <div class="subject-card-top" style="margin-bottom:0.4rem;">
+                      <div class="subject-icon rose"><i data-lucide="pen-tool"></i></div>
+                      <span class="subject-level">১২ টপিক</span>
+                    </div>
+                    <h3 class="card-title">বাংলা</h3>
+                    <div class="dash-subject-bar"><span style="width:45%; background:#f43f5e;"></span></div>
+                    <span class="card-subtitle">৪৫% সম্পন্ন</span>
+                  </button>
+
+                  <button type="button" class="dash-subject-card" data-view-target="english" style="text-align:left;">
+                    <div class="subject-card-top" style="margin-bottom:0.4rem;">
+                      <div class="subject-icon mint"><i data-lucide="languages"></i></div>
+                      <span class="subject-level">১৫ টপিক</span>
+                    </div>
+                    <h3 class="card-title">ইংরেজি</h3>
+                    <div class="dash-subject-bar"><span style="width:60%; background:#10b981;"></span></div>
+                    <span class="card-subtitle">৬০% সম্পন্ন</span>
+                  </button>
+
+                  <button type="button" class="dash-subject-card" data-view-target="ict" style="text-align:left;">
+                    <div class="subject-card-top" style="margin-bottom:0.4rem;">
+                      <div class="subject-icon indigo"><i data-lucide="monitor"></i></div>
+                      <span class="subject-level">১০ টপিক</span>
+                    </div>
+                    <h3 class="card-title">তথ্য ও যোগাযোগ প্রযুক্তি</h3>
+                    <div class="dash-subject-bar"><span style="width:72%; background:#4f46e5;"></span></div>
+                    <span class="card-subtitle">৭২% সম্পন্ন</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               Subject & Secondary Views
+               ============================================================== -->
+          <div class="cockpit-view" data-cockpit-view="bangla">
+            <div class="bento-card">
+              <div class="card-head">
+                <h2 class="card-title">বাংলা — ভাষায়, ভাবনায়, প্রকাশে</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="lesson-grid">
+                <div class="lesson-box">
+                  <h3>সমাস চেনার সহজ কৌশল</h3>
+                  <p>একাধিক পদ মিলে একটি পদে পরিণত হলে তাকে সমাস বলে। দ্বন্দ্ব সমাসে উভয় পদের অর্থ প্রাধান্য পায় (যেমন: মা-বাবা)।</p>
+                </div>
+                <div class="lesson-box">
+                  <h3>বাংলা উচ্চারণের নিয়ম</h3>
+                  <p>শব্দের আদিতে ‘অ’-এর পর ই-কার বা উ-কার থাকলে আদ্য ‘অ’-এর উচ্চারণ সাধারণত ‘ও’-এর মতো হয়।</p>
+                </div>
+              </div>
+              <div style="margin-top:1.4rem;" data-quiz>
+                <h3 class="card-title">ছোট যাচাই: ‘মা-বাবা’ কোন সমাসের উদাহরণ?</h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt" data-correct="true">দ্বন্দ্ব সমাস</button>
+                  <button type="button" class="quiz-opt" data-correct="false">তৎপুরুষ সমাস</button>
+                  <button type="button" class="quiz-opt" data-correct="false">বহুব্রীহি সমাস</button>
+                  <button type="button" class="quiz-opt" data-correct="false">অব্যয়ীভাব সমাস</button>
+                </div>
+                <div class="quiz-feedback" data-quiz-msg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cockpit-view" data-cockpit-view="english">
+            <div class="bento-card">
+              <div class="card-head">
+                <h2 class="card-title">ইংরেজি — <span class="en">Grammar Essentials</span></h2>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="lesson-grid">
+                <div class="lesson-box">
+                  <h3><span class="en">Subject-Verb Agreement</span></h3>
+                  <p><span class="en">Neither...nor</span> বা <span class="en">Either...or</span> দ্বারা যুক্ত হলে Verb নিকটবর্তী Subject অনুযায়ী বসে।</p>
+                </div>
+                <div class="lesson-box">
+                  <h3><span class="en">Passive Voice</span> সূত্র</h3>
+                  <p><span class="en">Active</span> থেকে <span class="en">Passive</span> করার সময় <span class="en">be verb + V3</span> ব্যবহার করতে হয়।</p>
+                </div>
+              </div>
+              <div style="margin-top:1.4rem;" data-quiz>
+                <h3 class="card-title">ছোট যাচাই: <span class="en">Neither Rina nor her friends ___ present.</span></h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt" data-correct="false"><span class="en">was</span></button>
+                  <button type="button" class="quiz-opt" data-correct="true"><span class="en">were</span></button>
+                  <button type="button" class="quiz-opt" data-correct="false"><span class="en">is</span></button>
+                  <button type="button" class="quiz-opt" data-correct="false"><span class="en">has</span></button>
+                </div>
+                <div class="quiz-feedback" data-quiz-msg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cockpit-view" data-cockpit-view="ict">
+            <div class="bento-card">
+              <div class="card-head">
+                <h2 class="card-title">তথ্য ও যোগাযোগ প্রযুক্তি — সংখ্যা পদ্ধতি</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="lesson-grid">
+                <div class="lesson-box">
+                  <h3>বাইনারি থেকে দশমিক রূপান্তর</h3>
+                  <p>বাইনারি সংখ্যার ভিত্তি ২। যেমন: (১০১)₂ = (১×৪) + (০×২) + (১×১) = ৫।</p>
+                </div>
+                <div class="lesson-box">
+                  <h3>মৌলিক লজিক গেট</h3>
+                  <p>তিনটি মৌলিক গেট হলো <span class="en">AND</span>, <span class="en">OR</span> এবং <span class="en">NOT</span>।</p>
+                </div>
+              </div>
+              <div style="margin-top:1.4rem;" data-quiz>
+                <h3 class="card-title">ছোট যাচাই: বাইনারি (১০)₂-এর দশমিক মান কত?</h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt" data-correct="false">১০</button>
+                  <button type="button" class="quiz-opt" data-correct="true">২</button>
+                  <button type="button" class="quiz-opt" data-correct="false">৪</button>
+                  <button type="button" class="quiz-opt" data-correct="false">৮</button>
+                </div>
+                <div class="quiz-feedback" data-quiz-msg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generic Info / Tool Views -->
+          <div class="cockpit-view" data-cockpit-view="subjects">
+            <div class="bento-card">
+              <div class="card-head">
+                <h2 class="card-title">আমার সব বিষয়</h2>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ড</button>
+              </div>
+              <div class="dash-subjects-grid">
+                <button type="button" class="dash-subject-card" data-view-target="bangla" style="text-align:left;"><h3 class="card-title">বাংলা</h3><p class="card-subtitle">সাহিত্য ও ব্যাকরণ</p></button>
+                <button type="button" class="dash-subject-card" data-view-target="english" style="text-align:left;"><h3 class="card-title">ইংরেজি</h3><p class="card-subtitle en">Grammar Essentials</p></button>
+                <button type="button" class="dash-subject-card" data-view-target="ict" style="text-align:left;"><h3 class="card-title">তথ্য ও যোগাযোগ প্রযুক্তি</h3><p class="card-subtitle">সংখ্যা পদ্ধতি ও লজিক</p></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Schedule View -->
+          <div class="cockpit-view" data-cockpit-view="schedule">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">সাপ্তাহিক পড়ার শিডিউল</h2>
+                  <p class="card-subtitle">আপনার দৈনিক সময় অনুযায়ী সাজানো ৭ দিনের রুটিন</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="schedule-grid">
+                <div class="schedule-day-card"><strong>শনিবার</strong><span class="subj-tag ict">ICT · সংখ্যা পদ্ধতি</span><span class="card-subtitle">সন্ধ্যা ৭:০০ — ৭:৩০</span></div>
+                <div class="schedule-day-card"><strong>রবিবার</strong><span class="subj-tag en-tag">ইংরেজি · Grammar</span><span class="card-subtitle">সন্ধ্যা ৭:০০ — ৭:৩০</span></div>
+                <div class="schedule-day-card"><strong>সোমবার</strong><span class="subj-tag bn-tag">বাংলা · সমাস ও উচ্চারণ</span><span class="card-subtitle">রাত ৮:০০ — ৮:৩০</span></div>
+                <div class="schedule-day-card"><strong>মঙ্গলবার</strong><span class="subj-tag ict">ICT · লজিক গেট</span><span class="card-subtitle">সন্ধ্যা ৭:০০ — ৭:৩০</span></div>
+                <div class="schedule-day-card"><strong>বুধবার</strong><span class="subj-tag en-tag">ইংরেজি · Voice &amp; Narration</span><span class="card-subtitle">সন্ধ্যা ৭:০০ — ৭:৩০</span></div>
+                <div class="schedule-day-card"><strong>বৃহস্পতিবার</strong><span class="subj-tag bn-tag">বাংলা · সাহিত্য পাঠ</span><span class="card-subtitle">রাত ৮:০০ — ৮:৩০</span></div>
+                <div class="schedule-day-card is-today"><strong>শুক্রবার (আজ)</strong><span class="subj-tag ict">সাপ্তাহিক রিভিশন ও MCQ</span><span class="card-subtitle">বিকাল ৫:০০ — ৫:৪৫</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam Countdown View -->
+          <div class="cockpit-view" data-cockpit-view="countdown">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">পরীক্ষার দিন ও প্রস্তুতি মাইলফলক</h2>
+                  <p class="card-subtitle">লক্ষ্য ঠিক রেখে ধাপে ধাপে সিলেবাস শেষ করুন</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="subCountdownDateBtn">তারিখ পরিবর্তন করুন</button>
+              </div>
+              <div class="lesson-grid">
+                <div class="lesson-box">
+                  <h3>ধাপ ১: মূল অধ্যায় শেষ করা</h3>
+                  <p>বাংলা, ইংরেজি ও ICT-এর মৌলিক অধ্যায়গুলো পরীক্ষা শুরুর ৬০ দিন আগে শেষ করার লক্ষ্য।</p>
+                </div>
+                <div class="lesson-box">
+                  <h3>ধাপ ২: ওয়ান শট রিভিশন ও বোর্ড প্রশ্ন</h3>
+                  <p>শেষ ৩০ দিনে ফ্ল্যাশ কার্ড, ভুলের খাতা ও বোর্ড প্রশ্ন অনুশীলন করে আত্মবিশ্বাস বাড়ান।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Flashcards View -->
+          <div class="cockpit-view" data-cockpit-view="flashcards">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">স্মার্ট ফ্ল্যাশ কার্ড রিভিউ</h2>
+                  <p class="card-subtitle">কার্ডে ক্লিক করে উত্তর দেখুন (<span id="fcCounter">১ / ৪</span>)</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="flashcard-stage">
+                <div class="flashcard-card" id="flashcardCard" role="button" tabindex="0" aria-label="ফ্ল্যাশ কার্ড উল্টে দেখুন">
+                  <div class="flashcard-face front">
+                    <span class="tutor-badge" id="fcTopic">ICT · সংখ্যা পদ্ধতি</span>
+                    <h3 class="heading-md" id="fcQuestion">বাইনারি সংখ্যা পদ্ধতির ভিত্তি (Base) কত?</h3>
+                    <span class="card-subtitle">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+                  </div>
+                  <div class="flashcard-face back">
+                    <span class="tutor-badge">সঠিক উত্তর</span>
+                    <h3 class="heading-md" id="fcAnswer">ভিত্তি ২ (অঙ্ক দুটি হলো ০ এবং ১)</h3>
+                    <span class="card-subtitle" id="fcHint">যেমন: (১০)₂ = দশমিক ২</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="fcPrevBtn"><i data-lucide="arrow-left"></i><span>আগেরটি</span></button>
+                <button type="button" class="btn btn-primary btn-sm" id="fcFlipBtn">উল্টে দেখুন</button>
+                <button type="button" class="btn btn-outline btn-sm" id="fcNextBtn"><span>পরেরটি</span><i data-lucide="arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mistakes Notebook View -->
+          <div class="cockpit-view" data-cockpit-view="mistakes">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">ভুলের খাতা — পর্যালোচনা</h2>
+                  <p class="card-subtitle">আগের অনুশীলনে ভুল হওয়া প্রশ্নগুলোর সঠিক ব্যাখ্যা</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="mistake-card">
+                <div style="font-weight:700;">১. <span class="en">NAND</span> এবং <span class="en">NOR</span> কোন ধরনের গেট?</div>
+                <div class="ans-compare">
+                  <span class="ans-pill wrong">আপনার উত্তর: মৌলিক গেট</span>
+                  <span class="ans-pill right">সঠিক উত্তর: সার্বজনীন গেট</span>
+                </div>
+                <p class="card-subtitle">ব্যাখ্যা: NAND ও NOR গেট দিয়ে যেকোনো মৌলিক ও যৌগিক গেট তৈরি করা যায় বলে এদের সার্বজনীন গেট বলে।</p>
+              </div>
+              <div class="mistake-card">
+                <div style="font-weight:700;">২. ‘অতি’ শব্দের প্রমিত উচ্চারণ কোনটি?</div>
+                <div class="ans-compare">
+                  <span class="ans-pill wrong">আপনার উত্তর: অ-তি</span>
+                  <span class="ans-pill right">সঠিক উত্তর: ওতি</span>
+                </div>
+                <p class="card-subtitle">ব্যাখ্যা: শব্দের আদিতে ‘অ’-এর পর ই-কার থাকলে আদ্য ‘অ’ সাধারণত ‘ও’-এর মতো উচ্চারিত হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Board Questions View -->
+          <div class="cockpit-view" data-cockpit-view="board">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">বোর্ড প্রশ্ন ব্যাংক</h2>
+                  <p class="card-subtitle">বোর্ড অনুযায়ী বাছাই করে অনুশীলন করুন</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="board-filter-row" id="boardFilters">
+                <button type="button" class="rec-chip is-selected" data-board="all">সব বোর্ড</button>
+                <button type="button" class="rec-chip" data-board="dhaka">ঢাকা বোর্ড</button>
+                <button type="button" class="rec-chip" data-board="ctg">চট্টগ্রাম বোর্ড</button>
+                <button type="button" class="rec-chip" data-board="raj">রাজশাহী বোর্ড</button>
+              </div>
+              <div id="boardQuestionsList">
+                <div class="mistake-card" data-board-item="dhaka">
+                  <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                    <strong>(১০১১)₂ বাইনারি সংখ্যার দশমিক মান কত?</strong>
+                    <span class="tutor-badge">ঢাকা · ২০২৪</span>
+                  </div>
+                  <p class="card-subtitle">উত্তর: ১১ — (১×৮) + (০×৪) + (১×২) + (১×১) = ১১</p>
+                </div>
+                <div class="mistake-card" data-board-item="ctg">
+                  <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                    <strong><span class="en">Passive: "He wrote a letter."</span></strong>
+                    <span class="tutor-badge">চট্টগ্রাম · ২০২৪</span>
+                  </div>
+                  <p class="card-subtitle">উত্তর: <span class="en">A letter was written by him.</span></p>
+                </div>
+                <div class="mistake-card" data-board-item="raj">
+                  <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                    <strong>‘নীল যে অম্বর = নীলাম্বর’ কোন সমাস?</strong>
+                    <span class="tutor-badge">রাজশাহী · ২০২৩</span>
+                  </div>
+                  <p class="card-subtitle">উত্তর: কর্মধারয় সমাস (বিশেষণ ও বিশেষ্য পদের সমন্বয়ে গঠিত)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tutor Dedicated View -->
+          <div class="cockpit-view" data-cockpit-view="tutor">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title"><span class="en">AI</span> টিউটর ওয়ার্কস্পেস</h2>
+                  <p class="card-subtitle">যেকোনো টপিক সহজ বাংলায় ধাপে ধাপে বুঝে নিন (ডেমো প্রিভিউ)</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div id="tutorViewMessages" style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1rem;">
+                <div class="chat-bubble-user"><span>বাইনারিতে ১০ মানে কি দশ?</span></div>
+                <div class="chat-bubble-ai"><div class="ai-resp-head"><i data-lucide="sparkles"></i><span>দারুণ প্রশ্ন!</span></div><p class="ai-resp-text">দশমিক পদ্ধতিতে ভিত্তি ১০, কিন্তু বাইনারিতে ভিত্তি ২। তাই বাইনারি ১০ = (১ × ২¹) + (০ × ২⁰) = ২।</p></div>
+              </div>
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                <input type="text" id="tutorViewInput" placeholder="আপনার প্রশ্ন লিখুন (যেমন: সমাস কী?)" style="flex:1; min-width:200px; padding:0.75rem 1rem; border-radius:14px; border:1.5px solid var(--border); background:var(--bg-soft); color:var(--text);" />
+                <button type="button" class="btn btn-primary" id="tutorViewSendBtn">জিজ্ঞাসা করুন</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice Translator View -->
+          <div class="cockpit-view" data-cockpit-view="translator">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">ভয়েস ট্রান্সলেটর ও পাঠ সহায়িকা</h2>
+                  <p class="card-subtitle">ইংরেজি বাক্য বা প্যাসেজের সহজ বাংলা অর্থ জানুন ও শুনুন</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="translator-grid">
+                <div>
+                  <label for="translatorInput" class="custom-select-label">ইংরেজি টেক্সট লিখুন</label>
+                  <textarea id="translatorInput" class="translator-box">Education is the backbone of a nation.</textarea>
+                </div>
+                <div>
+                  <span class="custom-select-label">বাংলা অনুবাদ ও ব্যাখ্যা</span>
+                  <div id="translatorOutput" class="translator-box">শিক্ষা একটি জাতির মেরুদণ্ড।</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="translateRunBtn"><i data-lucide="languages"></i><span>অনুবাদ করুন</span></button>
+                <button type="button" class="btn btn-outline btn-sm" id="translateSpeakBtn"><i data-lucide="volume-2"></i><span>উচ্চারণ শুনুন</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advice View -->
+          <div class="cockpit-view" data-cockpit-view="advice">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">স্মার্ট পড়াশোনার পরামর্শ</h2>
+                  <p class="card-subtitle">পরীক্ষার আগে আত্মবিশ্বাস ধরে রাখার কার্যকর কৌশল</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="advice-grid">
+                <div class="lesson-box"><h3>২৫+৫ পোমোডোরো কৌশল</h3><p>২৫ মিনিট পূর্ণ মনোযোগে পড়ে ৫ মিনিট বিরতি নিলে মস্তিষ্ক ক্লান্ত হয় না।</p></div>
+                <div class="lesson-box"><h3>সক্রিয় পুনরাবৃত্তি (Active Recall)</h3><p>শুধু বই না পড়ে প্রতিটি টপিক শেষে নিজে নিজে ২–৩টি MCQ সমাধান করুন।</p></div>
+                <div class="lesson-box"><h3>ভুলের খাতা নিয়মিত দেখা</h3><p>সপ্তাহে একদিন শুধু আগের ভুল হওয়া প্রশ্নগুলো দেখলে পরীক্ষার ভুল অর্ধেক কমে যায়।</p></div>
+                <div class="lesson-box"><h3>পর্যাপ্ত ঘুম ও হালকা রিভিশন</h3><p>পরীক্ষার আগের রাতে নতুন কিছু না পড়ে কেবল ওয়ান শট বইয়ে চোখ বুলিয়ে নিন।</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Library View -->
+          <div class="cockpit-view" data-cockpit-view="library">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">আমার লাইব্রেরি — ওয়ান শট বই</h2>
+                  <p class="card-subtitle">যেকোনো বইয়ে ক্লিক করে নমুনা অধ্যায় পড়ুন</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="books-grid">
+                <article class="book-item"><div class="book-stage" data-view-target="bangla" style="cursor:pointer;"><div class="book-cover bangla"><div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div><div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title">বাংলা</div></div><div class="book-art"><i data-lucide="feather"></i></div><div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div></div></div><h3 class="book-caption-title">বাংলা: ভাষা ও সাহিত্য</h3></article>
+                <article class="book-item"><div class="book-stage" data-view-target="english" style="cursor:pointer;"><div class="book-cover english"><div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div><div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title en">English</div></div><div class="book-art"><span class="book-art-glyph">Aa</span></div><div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div></div></div><h3 class="book-caption-title en">English: Grammar Essentials</h3></article>
+                <article class="book-item"><div class="book-stage" data-view-target="ict" style="cursor:pointer;"><div class="book-cover ict"><div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div><div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title ict-title">তথ্য ও যোগাযোগ প্রযুক্তি</div></div><div class="book-art"><span class="book-art-code">{ }</span></div><div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div></div></div><h3 class="book-caption-title">ICT: সংখ্যা পদ্ধতি ও ওয়েব</h3></article>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Demo View -->
+          <div class="cockpit-view" data-cockpit-view="about">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">প্রস্তুতি ডেমো সম্পর্কে</h2>
+                  <p class="card-subtitle">বাংলাদেশের শিক্ষার্থীদের জন্য তৈরি একটি আধুনিক স্টাডি ককপিট</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="lesson-grid">
+                <div class="lesson-box"><h3>এই ডেমোতে কী আছে?</h3><p>দৈনিক মিশন, ড্র্যাগ-টু-রিঅর্ডার শিডিউল, বাংলা-ইংরেজি-ICT নমুনা পাঠ, ফ্ল্যাশ কার্ড ও AI টিউটরের প্রিভিউ।</p></div>
+                <div class="lesson-box"><h3>উদ্যোক্তা</h3><p><span class="en">Biswas IT Firm</span>-এর একটি উদ্যোগ। কোনো পেমেন্ট বা লগইন ছাড়াই সম্পূর্ণ ডেমো ঘুরে দেখা যায়।</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings View -->
+          <div class="cockpit-view" data-cockpit-view="settings">
+            <div class="bento-card">
+              <div class="subpage-header">
+                <div>
+                  <h2 class="card-title">প্রোফাইল ও সেটিংস</h2>
+                  <p class="card-subtitle">আপনার নাম ও ডেমো পছন্দসমূহ পরিবর্তন করুন</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-view-target="dashboard">ড্যাশবোর্ডে ফিরুন</button>
+              </div>
+              <div class="settings-grid">
+                <div>
+                  <label for="settingNameInput" class="custom-select-label">শিক্ষার্থীর নাম</label>
+                  <input type="text" id="settingNameInput" value="অনিক" style="width:100%; padding:0.75rem 1rem; border-radius:12px; border:1.5px solid var(--border); background:var(--bg-soft); color:var(--text);" />
+                </div>
+                <div>
+                  <label for="settingGoalInput" class="custom-select-label">দৈনিক পড়ার লক্ষ্য (মিনিট)</label>
+                  <input type="number" id="settingGoalInput" value="45" min="15" max="240" style="width:100%; padding:0.75rem 1rem; border-radius:12px; border:1.5px solid var(--border); background:var(--bg-soft); color:var(--text);" />
+                </div>
+              </div>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.2rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn">সংরক্ষণ করুন</button>
+                <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">ডেমো রিসেট করুন</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             Right Insights Column
+             ================================================================ -->
+        <aside class="insights-col" aria-label="দৈনিক তথ্য ও অনুশীলন">
+          <div class="insight-card">
+            <div class="card-head" style="margin-bottom:0.65rem;">
+              <h2 class="card-title">আজকের ছোট পরামর্শ</h2>
+              <button type="button" class="demo-slim-close" id="nextTipBtn" aria-label="পরবর্তী পরামর্শ">
+                <i data-lucide="refresh-cw"></i>
               </button>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Bangla Subject Page -->
-      <div class="demo-panel" data-demo-panel="bangla">
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">বাংলা — ভাষায়, ভাবনায়, প্রকাশে</h2>
-            <span class="tutor-badge">নমুনা অধ্যায়</span>
-          </div>
-          <div class="lesson-grid">
-            <div class="lesson-box">
-              <h3>সমাস চেনার সহজ কৌশল</h3>
-              <p>একাধিক পদ মিলে একটি পদে পরিণত হলে তাকে সমাস বলে। দ্বন্দ্ব সমাসে উভয় পদের অর্থ প্রাধান্য পায় (যেমন: মা ও বাবা = মা-বাবা), আর কর্মধারয় সমাসে পরপদের অর্থ প্রধান হয়।</p>
             </div>
-            <div class="lesson-box">
-              <h3>বাংলা উচ্চারণের নিয়ম</h3>
-              <p>শব্দের আদিতে ‘অ’-এর পর ই-কার বা উ-কার থাকলে আদ্য ‘অ’-এর উচ্চারণ সাধারণত ‘ও’-এর মতো হয়। যেমন: অতি (ওতি), মধু (মোধু)।</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-card" data-quiz>
-          <h3 class="demo-card-title">ছোট যাচাই: ‘মা-বাবা’ কোন সমাসের উদাহরণ?</h3>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-correct="true">দ্বন্দ্ব সমাস</button>
-            <button type="button" class="quiz-opt" data-correct="false">তৎপুরুষ সমাস</button>
-            <button type="button" class="quiz-opt" data-correct="false">বহুব্রীহি সমাস</button>
-            <button type="button" class="quiz-opt" data-correct="false">অব্যয়ীভাব সমাস</button>
-          </div>
-          <div class="quiz-feedback" data-quiz-msg></div>
-        </div>
-      </div>
-
-      <!-- 3. English Subject Page -->
-      <div class="demo-panel" data-demo-panel="english">
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">ইংরেজি — <span class="en">Grammar Essentials</span></h2>
-            <span class="tutor-badge">নমুনা অধ্যায়</span>
-          </div>
-          <div class="lesson-grid">
-            <div class="lesson-box">
-              <h3><span class="en">Subject-Verb Agreement</span></h3>
-              <p>যখন দুটি Subject ‘<span class="en">Neither...nor</span>’ বা ‘<span class="en">Either...or</span>’ দ্বারা যুক্ত হয়, তখন Verb নিকটবর্তী Subject-এর Number ও Person অনুযায়ী বসে।</p>
-            </div>
-            <div class="lesson-box">
-              <h3><span class="en">Passive Voice</span> সূত্র</h3>
-              <p><span class="en">Active</span> থেকে <span class="en">Passive</span> করার সময় <span class="en">Tense</span> অনুযায়ী <span class="en">be verb</span> এবং মূল <span class="en">Verb</span>-এর <span class="en">Past Participle (V3)</span> ব্যবহার করতে হয়।</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-card" data-quiz>
-          <h3 class="demo-card-title">ছোট যাচাই: <span class="en">Neither Rina nor her friends ___ present.</span></h3>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-correct="false"><span class="en">was</span></button>
-            <button type="button" class="quiz-opt" data-correct="true"><span class="en">were</span></button>
-            <button type="button" class="quiz-opt" data-correct="false"><span class="en">is</span></button>
-            <button type="button" class="quiz-opt" data-correct="false"><span class="en">has</span></button>
-          </div>
-          <div class="quiz-feedback" data-quiz-msg></div>
-        </div>
-      </div>
-
-      <!-- 4. ICT Subject Page -->
-      <div class="demo-panel" data-demo-panel="ict">
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">তথ্য ও যোগাযোগ প্রযুক্তি — সংখ্যা পদ্ধতি</h2>
-            <span class="tutor-badge">নমুনা অধ্যায়</span>
-          </div>
-          <div class="lesson-grid">
-            <div class="lesson-box">
-              <h3>বাইনারি থেকে দশমিক রূপান্তর</h3>
-              <p>বাইনারি সংখ্যার ভিত্তি ২। প্রতিটি অঙ্ককে তার স্থানীয় মান (২⁰, ২¹, ২²...) দিয়ে গুণ করে যোগ করলে দশমিক মান পাওয়া যায়। যেমন: (১০১)₂ = (১×৪) + (০×২) + (১×১) = ৫।</p>
-            </div>
-            <div class="lesson-box">
-              <h3>মৌলিক লজিক গেট</h3>
-              <p>ডিজিটাল ইলেকট্রনিক্সের তিনটি মৌলিক গেট হলো: <span class="en">AND</span>, <span class="en">OR</span> এবং <span class="en">NOT</span>। আর <span class="en">NAND</span> ও <span class="en">NOR</span>-কে সার্বজনীন গেট বলা হয়।</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-card" data-quiz>
-          <h3 class="demo-card-title">ছোট যাচাই: বাইনারি (১০)₂-এর দশমিক মান কত?</h3>
-          <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-correct="false">১০</button>
-            <button type="button" class="quiz-opt" data-correct="true">২</button>
-            <button type="button" class="quiz-opt" data-correct="false">৪</button>
-            <button type="button" class="quiz-opt" data-correct="false">৮</button>
-          </div>
-          <div class="quiz-feedback" data-quiz-msg></div>
-        </div>
-      </div>
-
-      <!-- 5. AI Tutor Panel -->
-      <div class="demo-panel" data-demo-panel="tutor">
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">আপনার <span class="en">AI</span> টিউটর (ডেমো)</h2>
-            <span class="tutor-badge">প্রিভিউ</span>
-          </div>
-          <div class="chat-bubble-user">
-            <span>বাইনারিতে ১০ মানে কি দশ?</span>
-            <i data-lucide="help-circle"></i>
-          </div>
-          <div class="chat-bubble-ai">
-            <div class="ai-resp-head">
-              <i data-lucide="sparkles"></i>
-              <span>দারুণ প্রশ্ন! একটা সহজ উদাহরণ ভাবুন।</span>
-            </div>
-            <p class="ai-resp-text">
-              দশমিক পদ্ধতিতে ভিত্তি ১০, কিন্তু বাইনারিতে ভিত্তি ২। তাই বাইনারি ১০ = (১ × ২¹) + (০ × ২⁰) = ২।
+            <p class="tip-text" id="dailyTipText">
+              একটানা ২ ঘণ্টা না পড়ে ২৫ মিনিট পড়ে ৫ মিনিট বিরতি নিন—মনে থাকবে বেশি।
             </p>
-            <div class="ai-source-chip">
-              <i data-lucide="book-open"></i>
-              <span>নমুনা পাঠ: সংখ্যা পদ্ধতি</span>
+          </div>
+
+          <div class="insight-card">
+            <h2 class="card-title" style="margin-bottom:0.8rem;">অনুশীলনের সময়</h2>
+            <div class="quick-actions">
+              <button type="button" class="quick-action-btn" data-view-target="ict">
+                <span><span class="en">HSC</span> প্রস্তুতি টেস্ট</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+              <button type="button" class="quick-action-btn" data-view-target="flashcards">
+                <span>ফ্ল্যাশ কার্ড রিভিউ</span>
+                <i data-lucide="layers"></i>
+              </button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 6. One-Shot Books Panel -->
-      <div class="demo-panel" data-demo-panel="books">
-        <div class="demo-card">
-          <div class="demo-card-head">
-            <h2 class="demo-card-title">ওয়ান শট রিভিশন বই — ফ্রি নমুনা প্রিভিউ</h2>
+          <div class="insight-card">
+            <div class="card-head" style="margin-bottom:0.3rem;">
+              <h2 class="card-title">পড়ার ধারাবাহিকতা</h2>
+              <span class="card-subtitle">৮ সপ্তাহ</span>
+            </div>
+            <div class="heatmap-grid" id="studyHeatmap" aria-label="গত ৮ সপ্তাহের পড়ার হিটম্যাপ"></div>
           </div>
-          <div class="books-grid">
-            <article class="book-item">
-              <div class="book-stage" data-jump-tab="bangla" style="cursor: pointer;">
-                <div class="book-cover bangla">
-                  <div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div>
-                  <div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title">বাংলা</div></div>
-                  <div class="book-art"><i data-lucide="feather"></i></div>
-                  <div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div>
-                </div>
-              </div>
-              <h3 class="book-caption-title">বাংলা: ভাষা ও সাহিত্য</h3>
-            </article>
-            <article class="book-item">
-              <div class="book-stage" data-jump-tab="english" style="cursor: pointer;">
-                <div class="book-cover english">
-                  <div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div>
-                  <div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title en">English</div></div>
-                  <div class="book-art"><span class="book-art-glyph">Aa</span></div>
-                  <div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div>
-                </div>
-              </div>
-              <h3 class="book-caption-title en">English: Grammar Essentials</h3>
-            </article>
-            <article class="book-item">
-              <div class="book-stage" data-jump-tab="ict" style="cursor: pointer;">
-                <div class="book-cover ict">
-                  <div class="book-top-row"><span class="book-brand">প্রস্তুতি</span><span class="book-badge">HSC</span></div>
-                  <div class="book-mid"><div class="book-eyebrow">ওয়ান শট রিভিশন</div><div class="book-title ict-title">তথ্য ও যোগাযোগ প্রযুক্তি</div></div>
-                  <div class="book-art"><span class="book-art-code">{ }</span></div>
-                  <div class="book-foot-row"><span>মূল বিষয়গুলো</span><span>প্রিভিউ</span></div>
-                </div>
-              </div>
-              <h3 class="book-caption-title"><span class="en">ICT:</span> সংখ্যা পদ্ধতি ও ওয়েব</h3>
-            </article>
+
+          <div class="insight-card">
+            <div class="card-head" style="margin-bottom:0.5rem;">
+              <h2 class="card-title">ভুলের খাতা</h2>
+              <span class="tutor-badge">৩টি বাকি</span>
+            </div>
+            <p class="card-subtitle" style="margin-bottom:0.85rem;">ভুল উত্তরগুলো একবার দেখে নিলে আর ভুল হবে না।</p>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%;" data-view-target="mistakes">পর্যালোচনা করুন</button>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Unified Full Footer (same as Home Page) -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand-col">
+              <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <i data-lucide="book-open"></i>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-name">প্রস্তুতি</span>
+                  <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
+                </span>
+              </a>
+              <p class="footer-desc">
+                শেখা হোক সহজ, প্রস্তুতি হোক নিজের মতো। আপনার প্রতিদিনের পড়াশোনার ছোট্ট সঙ্গী।
+              </p>
+              <p class="footer-credit">
+                <span class="en">Biswas IT Firm</span>-এর একটি উদ্যোগ
+              </p>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">প্রস্তুতির সাথে</h3>
+              <ul class="footer-links">
+                <li><a href="demo.html">আমার ড্যাশবোর্ড</a></li>
+                <li><a href="index.html#books">ওয়ান শট বই</a></li>
+                <li><a href="pricing.html">প্ল্যানসমূহ</a></li>
+                <li><a href="demo.html#tutor"><span class="en">AI</span> টিউটর</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">জানতে চান?</h3>
+              <ul class="footer-links">
+                <li><a href="index.html#how-it-works">আমাদের গল্প</a></li>
+                <li><a href="login.html">যোগাযোগ</a></li>
+                <li><a href="index.html#faq">সাধারণ প্রশ্ন</a></li>
+                <li><a href="index.html#faq">অভিভাবক ভিউ</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">আমাদের অঙ্গীকার</h3>
+              <ul class="footer-links">
+                <li><a href="login.html">গোপনীয়তা নীতি</a></li>
+                <li><a href="login.html">ব্যবহারের শর্ত</a></li>
+                <li><a href="index.html#subjects">ডেমোর বিস্তারিত</a></li>
+                <li><a href="login.html">মেন্টর প্যানেল</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© ২০২৬ প্রস্তুতি · সর্বস্বত্ব সংরক্ষিত</span>
+
+            <div class="social-row" aria-label="সামাজিক যোগাযোগ মাধ্যম">
+              <button type="button" class="social-tile tile-white" data-social-soon="Facebook" aria-label="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" />
+                  <path fill="#ffffff" d="M15.4 13.4l.4-2.6h-2.5V9.1c0-.7.3-1.4 1.4-1.4h1.1V5.5s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4v1.9H8.2v2.6h2.3V20h2.8v-6.6h2.1z" />
+                </svg>
+              </button>
+              <button type="button" class="social-tile tile-instagram" data-social-soon="Instagram" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="12" cy="12" r="4.2" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff" />
+                </svg>
+              </button>
+              <button type="button" class="social-tile tile-linkedin" data-social-soon="LinkedIn" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#ffffff" d="M6.9 8.8a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM5.4 10.2h3v8.4h-3v-8.4Zm4.8 0h2.9v1.1h.1c.4-.8 1.4-1.4 2.8-1.4 3 0 3.5 1.9 3.5 4.4v4.3h-3v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-3v-8.4Z" />
+                </svg>
+              </button>
+              <button type="button" class="social-tile tile-twitter" data-social-soon="Twitter" aria-label="Twitter" title="Twitter">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#ffffff" d="M21 6.6c-.7.3-1.4.5-2.1.6.8-.5 1.3-1.2 1.6-2-.7.4-1.5.7-2.4.9-.7-.7-1.7-1.2-2.8-1.2-2.1 0-3.7 1.7-3.7 3.7 0 .3 0 .6.1.8-3.1-.1-5.8-1.6-7.6-3.9-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.4 1.7 3.1-.6 0-1.2-.2-1.7-.5v.1c0 1.8 1.3 3.3 3 3.6-.3.1-.6.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.8 2.6 3.5 2.6-1.3 1-2.9 1.6-4.6 1.6-.3 0-.6 0-.9-.1 1.7 1.1 3.6 1.7 5.7 1.7 6.9 0 10.6-5.7 10.6-10.6v-.5c.7-.5 1.4-1.2 1.9-2Z" />
+                </svg>
+              </button>
+              <button type="button" class="social-tile tile-white" data-social-soon="YouTube" aria-label="YouTube" title="YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#FF0000" />
+                  <polygon points="10,9 16,12 10,15" fill="#ffffff" />
+                </svg>
+              </button>
+            </div>
+
+            <span class="footer-made">
+              <span>বাংলাদেশের শিক্ষার্থীদের জন্য</span>
+              <i data-lucide="heart" aria-hidden="true"></i>
+            </span>
           </div>
         </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-tabbar" role="tablist" aria-label="মোবাইল ড্যাশবোর্ড নেভিগেশন">
+    <button type="button" class="mobile-tab-btn is-active" role="tab" aria-selected="true" data-view-target="dashboard">
+      <i data-lucide="house"></i><span>হোম</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-view-target="schedule">
+      <i data-lucide="calendar-days"></i><span>শিডিউল</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-view-target="subjects">
+      <i data-lucide="book-open"></i><span>প্র্যাকটিস</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-view-target="tutor">
+      <i data-lucide="sparkles"></i><span>AI টিউটর</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-view-target="settings">
+      <i data-lucide="user"></i><span>প্রোফাইল</span>
+    </button>
+  </nav>
+
+  <!-- Floating AI Tutor Button -->
+  <button type="button" class="fab-ai" id="fabAiBtn" aria-label="AI টিউটর চ্যাট খুলুন">
+    <i data-lucide="sparkles"></i>
+    <span>AI টিউটর</span>
+  </button>
+
+  <!-- Slide-in AI Tutor Drawer -->
+  <aside class="ai-drawer" id="aiDrawer" aria-label="AI টিউটর চ্যাট প্যানেল">
+    <div class="ai-drawer-head">
+      <div class="tutor-profile">
+        <div class="tutor-avatar"><i data-lucide="sparkles"></i></div>
+        <div>
+          <div class="tutor-name">আপনার <span class="en">AI</span> টিউটর</div>
+          <div class="tutor-sub">ডেমো প্রিভিউ (লাইভ AI সংযুক্ত নয়)</div>
+        </div>
       </div>
-    </section>
-  </main>
+      <button type="button" class="drawer-close" id="aiDrawerClose" aria-label="বন্ধ করুন"><i data-lucide="x"></i></button>
+    </div>
+    <div class="ai-drawer-body" id="aiDrawerBody">
+      <div class="chat-bubble-user"><span>বাইনারিতে ১০ মানে কি দশ?</span></div>
+      <div class="chat-bubble-ai">
+        <div class="ai-resp-head"><i data-lucide="sparkles"></i><span>দারুণ প্রশ্ন!</span></div>
+        <p class="ai-resp-text">দশমিক পদ্ধতিতে ভিত্তি ১০, কিন্তু বাইনারিতে ভিত্তি ২। তাই বাইনারি ১০ = (১ × ২¹) + (০ × ২⁰) = ২।</p>
+      </div>
+    </div>
+    <div class="ai-prompt-chips">
+      <button type="button" class="ai-prompt-chip" data-ai-prompt>সমাস মনে রাখার উপায় কী?</button>
+      <button type="button" class="ai-prompt-chip" data-ai-prompt>Passive voice চিনব কীভাবে?</button>
+      <button type="button" class="ai-prompt-chip" data-ai-prompt>NAND গেট কেন সার্বজনীন?</button>
+    </div>
+  </aside>
+
+  <!-- Command Palette Modal (Ctrl/Cmd+K) -->
+  <div class="modal-backdrop" id="cmdPaletteModal" role="dialog" aria-modal="true" aria-label="কমান্ড প্যালেট">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <i data-lucide="search"></i>
+        <input type="text" class="cmd-input" id="cmdPaletteInput" placeholder="পাঠ, ফ্ল্যাশ কার্ড, প্রশ্ন বা পেজ খুঁজুন..." />
+        <span class="cmd-kbd">Esc</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Custom Exam Date Picker Modal -->
+  <div class="modal-backdrop" id="examDateModal" role="dialog" aria-modal="true" aria-label="পরীক্ষার তারিখ পরিবর্তন">
+    <div class="cmd-modal" style="max-width:380px; padding:1.35rem;">
+      <h3 class="card-title" style="margin-bottom:0.75rem;">পরীক্ষার তারিখ নির্ধারণ করুন</h3>
+      <input type="date" id="examDateInput" style="width:100%; padding:0.7rem; border-radius:12px; border:1.5px solid var(--border); background:var(--bg-soft); color:var(--text);" />
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+        <button type="button" class="btn btn-outline btn-sm" id="closeExamDateBtn">বাতিল</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveExamDateBtn">সংরক্ষণ করুন</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <i data-lucide="sparkles" aria-hidden="true"></i>
@@ -379,5 +1043,6 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/main.js"></script>
+  <script src="js/demo.js"></script>
 </body>
 </html>

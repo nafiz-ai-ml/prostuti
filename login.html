@@ -9,6 +9,9 @@
   <meta property="og:description" content="আপনার গল্পের পরের অধ্যায় এখান থেকেই।" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="bn_BD" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
 
   <!-- Google Fonts: Hind Siliguri & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,6 +49,7 @@
             <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
           </span>
         </a>
+        <p class="login-mobile-tagline">আপনার গল্পের পরের অধ্যায় এখান থেকেই।</p>
       </div>
 
       <div class="login-left-main">
@@ -78,6 +82,10 @@
          ==================================================================== -->
     <section class="login-right" aria-label="লগ ইন ফর্ম">
       <div class="login-topbar">
+        <a href="index.html" class="back-home-link">
+          <i data-lucide="arrow-left"></i>
+          <span>হোমে ফিরুন</span>
+        </a>
         <button
           type="button"
           class="theme-toggle"
@@ -106,10 +114,6 @@
             <span class="knob-crater cr3"></span>
           </span>
         </button>
-        <a href="index.html" class="back-home-link">
-          <i data-lucide="arrow-left"></i>
-          <span>হোমে ফিরুন</span>
-        </a>
       </div>
 
       <div class="login-card-wrap">
@@ -180,7 +184,7 @@
         </div>
 
         <form id="loginForm" class="login-stagger ls-6" novalidate>
-          <div class="phone-field-wrap">
+          <div class="phone-field-wrap" id="phoneFieldWrap">
             <label for="phoneInput" class="phone-field-label">আপনার মোবাইল নম্বর</label>
             <div class="phone-input-group">
               <span class="phone-prefix">+৮৮</span>
@@ -192,8 +196,13 @@
                 inputmode="numeric"
                 maxlength="11"
                 autocomplete="tel-national"
+                aria-describedby="phoneErrorMsg"
               />
             </div>
+            <p class="phone-error-msg" id="phoneErrorMsg" role="alert">
+              <i data-lucide="alert-circle" aria-hidden="true"></i>
+              <span>সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01 দিয়ে শুরু)।</span>
+            </p>
           </div>
 
           <button type="button" class="btn btn-otp-disabled" disabled aria-disabled="true">

@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(2rem, 4.5vw, 3.6rem) clamp(2rem, 5vw, 4.4rem);
+  padding: clamp(1.75rem, 4.5vw, 3.6rem) clamp(1.75rem, 5vw, 4.4rem);
   background:
     radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.58) 0%, transparent 44%),
     radial-gradient(circle at 82% 85%, rgba(165, 180, 252, 0.28) 0%, transparent 50%),
@@ -62,10 +62,15 @@
   z-index: 2;
 }
 
+.login-mobile-tagline {
+  display: none;
+}
+
 .login-left-main {
   max-width: 470px;
   margin-block: auto;
   padding-block: 2.5rem;
+  overflow: visible;
 }
 
 .login-eyebrow {
@@ -79,18 +84,19 @@
 }
 
 .login-heading {
-  font-size: clamp(2.3rem, 4.4vw, 3.65rem);
+  font-size: clamp(2.25rem, 4.3vw, 3.5rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   color: var(--text);
+  overflow: visible;
   opacity: 0;
   transform: translateY(18px);
   animation: fadeUpLoad 680ms var(--ease) 180ms forwards;
 }
 
 .login-subtext {
-  margin-top: 1.35rem;
+  margin-top: 1.2rem;
   font-size: 1.05rem;
   line-height: 1.72;
   color: var(--text-secondary);
@@ -130,7 +136,7 @@
 .login-float-book .book-center-icon {
   width: 58px;
   height: 58px;
-  color: #3b93c9;
+  color: #0284c7;
   stroke-width: 1.6;
 }
 
@@ -174,43 +180,51 @@
   background: var(--bg);
   display: flex;
   flex-direction: column;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.5rem, 4.5vw, 3.6rem);
+  padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1.25rem, 4.5vw, 3.6rem);
+  overflow: visible;
 }
 
 .login-topbar {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
 }
 
 .back-home-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.92rem;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-size: 0.94rem;
   font-weight: 600;
-  color: var(--text-muted);
-  padding: 0.42rem 0.78rem;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.85rem 0.4rem 0.55rem;
   border-radius: var(--radius-pill);
-  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 .back-home-link svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
 }
 
 .back-home-link:hover {
   color: var(--primary);
   background: var(--bg-soft);
+  transform: translateX(-2px);
 }
 
 .login-card-wrap {
   width: 100%;
-  max-width: 410px;
+  max-width: 420px;
   margin: auto;
-  padding-block: 1.5rem;
+  padding-block: 1.25rem;
+  overflow: visible;
 }
 
 .login-stagger {
@@ -238,26 +252,27 @@
   color: var(--primary);
   font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .login-form-title {
   font-size: clamp(1.85rem, 3vw, 2.3rem);
   font-weight: 700;
   color: var(--text);
-  line-height: 1.2;
+  line-height: 1.32;
 }
 
 .login-form-sub {
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
   font-size: 0.96rem;
   color: var(--text-muted);
 }
 
 .login-select-block {
   position: relative;
-  z-index: 50;
-  margin-top: 1.45rem;
+  z-index: 60;
+  margin-top: 1.35rem;
+  overflow: visible;
 }
 
 .login-demo-btn {
@@ -275,7 +290,7 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-block: 1.45rem;
+  margin-block: 1.35rem;
   color: var(--text-light);
   font-size: 0.84rem;
 }
@@ -288,22 +303,25 @@
   background: var(--border);
 }
 
-/* Mobile Number Input Group with Animated Focus Glow */
+/* Mobile Number Input Group with Floating Label & Validation */
 .phone-field-wrap {
+  position: relative;
   margin-bottom: 0.9rem;
 }
 
 .phone-field-label {
-  display: block;
-  font-size: 0.88rem;
+  display: inline-block;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 0.45rem;
-  transition: color var(--dur-fast) var(--ease);
+  margin-bottom: 0.42rem;
+  transform-origin: left center;
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 .phone-field-wrap:focus-within .phone-field-label {
   color: var(--primary);
+  transform: translateY(-2px) scale(1.02);
 }
 
 .phone-input-group {
@@ -325,6 +343,15 @@
 .phone-field-wrap:focus-within .phone-input-group {
   border-color: var(--cyan);
   box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+}
+
+.phone-field-wrap.has-error .phone-input-group {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.14);
+}
+
+.phone-field-wrap.is-shaking .phone-input-group {
+  animation: shakeError 420ms var(--ease);
 }
 
 .phone-prefix {
@@ -354,6 +381,34 @@
 .phone-input::placeholder {
   color: #9bb0c1;
   letter-spacing: 0.04em;
+}
+
+.phone-error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.42rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.phone-field-wrap.has-error .phone-error-msg {
+  display: flex;
+}
+
+.phone-error-msg svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
 }
 
 .btn-otp-disabled {
@@ -396,7 +451,7 @@
 }
 
 .login-security-note {
-  margin-top: 1.35rem;
+  margin-top: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -413,7 +468,7 @@
 }
 
 .login-terms {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -430,43 +485,59 @@
 }
 
 /* ==========================================================================
-   Responsive Collapse (Mobile & Tablet)
+   Responsive Collapse (Mobile & Tablet <= 960px)
+   Compact 120-145px header so form's first field & demo CTA sit above the fold
    ========================================================================== */
 @media (max-width: 960px) {
   .login-split {
     grid-template-columns: 1fr;
+    min-height: 100vh;
   }
 
   .login-left {
-    padding: 1.35rem 1.5rem 1.8rem;
-    min-height: auto;
+    padding: 1rem 1.25rem;
+    min-height: 120px;
+    max-height: 148px;
+    justify-content: center;
+    border-bottom: 3px solid transparent;
+    border-image: var(--grad-brand) 1;
   }
 
-  .login-left-main {
-    padding-block: 1.4rem 0.6rem;
-    max-width: 100%;
+  .login-left-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
   }
 
-  .login-heading {
-    font-size: clamp(1.75rem, 6vw, 2.35rem);
+  .login-mobile-tagline {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
   }
 
-  .login-subtext {
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
-  }
-
+  .login-left-main,
   .login-float-book,
   .login-left-bottom {
     display: none;
   }
 
   .login-right {
-    padding: 1.5rem 1.35rem 2.5rem;
+    padding: 0.9rem 1.25rem 2.2rem;
   }
 
   .login-card-wrap {
-    padding-block: 0.8rem;
+    padding-block: 0.6rem 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .welcome-pill {
+    margin-bottom: 0.55rem;
+  }
+
+  .login-select-block {
+    margin-top: 1rem;
   }
 }
 

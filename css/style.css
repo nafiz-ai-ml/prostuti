@@ -300,6 +300,8 @@ ol {
 }
 
 .gradient-text {
+  display: inline-block;
+  padding-block: 0.12em;
   background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
@@ -425,26 +427,45 @@ ol {
 }
 
 .btn-primary {
-  background: radial-gradient(circle at 50% 95%, #65a3ff 0%, #3d7eff 52%, #2f6ef5 100%);
+  background: var(--grad-brand);
   color: #ffffff;
-  border: 1.5px solid #4c86ff;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.22),
-    inset 0 -3px 6px rgba(15, 45, 115, 0.24),
-    0 12px 28px rgba(59, 130, 246, 0.34),
-    0 4px 10px rgba(47, 110, 245, 0.22);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 6px rgba(0, 62, 102, 0.28),
+    0 12px 28px rgba(2, 132, 199, 0.32),
+    0 4px 10px rgba(0, 109, 164, 0.2);
 }
 
 .btn-primary:hover {
-  background: radial-gradient(circle at 50% 95%, #75adff 0%, #4886ff 52%, #3373f8 100%);
-  border-color: #669aff;
+  background: linear-gradient(135deg, #22b2f5 0%, #0ea5e9 50%, #0284c7 100%);
+  border-color: rgba(125, 211, 252, 0.78);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
-    inset 0 -3px 6px rgba(15, 45, 115, 0.22),
-    0 16px 34px rgba(59, 130, 246, 0.45),
-    0 6px 14px rgba(47, 110, 245, 0.28);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 6px rgba(0, 62, 102, 0.24),
+    0 16px 34px rgba(14, 165, 233, 0.42),
+    0 6px 14px rgba(2, 132, 199, 0.26);
+}
+
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.btn-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2.2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spinBtn 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spinBtn {
+  to { transform: rotate(360deg); }
 }
 
 .btn-white {
@@ -2928,6 +2949,17 @@ ol {
 .custom-select.is-open .custom-select-panel {
   opacity: 1;
   visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.custom-select.is-flipped-up .custom-select-panel {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform-origin: bottom center;
+  transform: translateY(8px) scale(0.97);
+}
+
+.custom-select.is-open.is-flipped-up .custom-select-panel {
   transform: translateY(0) scale(1);
 }
 

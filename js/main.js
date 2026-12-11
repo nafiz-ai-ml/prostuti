@@ -189,9 +189,16 @@
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.1 }
     );
-    statNums.forEach((el) => statObs.observe(el));
+    statNums.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        animateStat(el);
+      } else {
+        statObs.observe(el);
+      }
+    });
   } else {
     statNums.forEach((el) => animateStat(el));
   }
@@ -342,8 +349,14 @@
     open() {
       // Close other open dropdowns
       document.querySelectorAll('[data-custom-select].is-open').forEach((other) => {
-        if (other !== this.root) other.classList.remove('is-open');
+        if (other !== this.root) other.classList.remove('is-open', 'is-flipped-up');
       });
+
+      // Auto-flip upward if insufficient space below
+      const rect = this.trigger.getBoundingClientRect();
+      const panelHeight = this.panel ? Math.max(this.panel.scrollHeight, 210) : 220;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      this.root.classList.toggle('is-flipped-up', spaceBelow < panelHeight && rect.top > panelHeight);
 
       this.root.classList.add('is-open');
       this.trigger.setAttribute('aria-expanded', 'true');
@@ -351,7 +364,7 @@
     }
 
     close(returnFocus = false) {
-      this.root.classList.remove('is-open');
+      this.root.classList.remove('is-open', 'is-flipped-up');
       this.trigger.setAttribute('aria-expanded', 'false');
       this.options.forEach((opt) => opt.classList.remove('is-focused'));
       if (returnFocus) this.trigger.focus();
@@ -512,20 +525,92 @@
   /* ------------------------------------------------------------------------
      10. Demo Buttons & Feedback Toast Interactions
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     10. Demo Buttons, Phone Validation, Feedback Modal & PWA
+     ------------------------------------------------------------------------ */
+  const phoneInput = document.getElementById('phoneInput');
+  const phoneFieldWrap = document.getElementById('phoneFieldWrap');
+  function validatePhone(triggerShake = false) {
+    if (!phoneInput || !phoneFieldWrap) return true;
+    const raw = phoneInput.value.replace(/\s+/g, '');
+    if (raw === '') {
+      phoneFieldWrap.classList.remove('has-error');
+      return true;
+    }
+    const isValid = /^01\d{9}$/.test(raw);
+    phoneFieldWrap.classList.toggle('has-error', !isValid);
+    if (!isValid && triggerShake) {
+      phoneFieldWrap.classList.remove('is-shaking');
+      void phoneFieldWrap.offsetWidth;
+      phoneFieldWrap.classList.add('is-shaking');
+    }
+    return isValid;
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/[^\d]/g, '').slice(0, 11);
+      if (/^01\d{9}$/.test(phoneInput.value)) {
+        phoneFieldWrap.classList.remove('has-error');
+      }
+    });
+    phoneInput.addEventListener('blur', () => validatePhone(true));
+  }
+
   const feedbackBtn = document.getElementById('feedbackBtn');
-  if (feedbackBtn) {
+  const feedbackModal = document.getElementById('feedbackModal');
+  const closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
+  const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+  const feedbackFormWrap = document.getElementById('feedbackFormWrap');
+  const feedbackThanks = document.getElementById('feedbackThanks');
+
+  if (feedbackBtn && feedbackModal) {
     feedbackBtn.addEventListener('click', () => {
-      showToast('ধন্যবাদ! ডেমো সংস্করণে মতামত নেওয়ার সুবিধা শীঘ্রই যুক্ত হচ্ছে।');
+      if (feedbackFormWrap) feedbackFormWrap.style.display = 'block';
+      if (feedbackThanks) feedbackThanks.style.display = 'none';
+      feedbackModal.classList.add('is-open');
     });
   }
+  if (closeFeedbackBtn && feedbackModal) {
+    closeFeedbackBtn.addEventListener('click', () => feedbackModal.classList.remove('is-open'));
+  }
+  document.querySelectorAll('[data-star]').forEach((starBtn) => {
+    starBtn.addEventListener('click', () => {
+      const rating = Number(starBtn.dataset.star);
+      document.querySelectorAll('[data-star]').forEach((b) => {
+        const active = Number(b.dataset.star) <= rating;
+        b.style.color = active ? '#f59e0b' : '';
+      });
+    });
+  });
+  if (submitFeedbackBtn) {
+    submitFeedbackBtn.addEventListener('click', () => {
+      if (feedbackFormWrap) feedbackFormWrap.style.display = 'none';
+      if (feedbackThanks) feedbackThanks.style.display = 'block';
+    });
+  }
+
+  document.querySelectorAll('[data-social-soon]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showToast(`${btn.dataset.socialSoon} পেজ শীঘ্রই যুক্ত হচ্ছে।`);
+    });
+  });
 
   const demoStartBtn = document.getElementById('demoStartBtn');
   if (demoStartBtn) {
     demoStartBtn.addEventListener('click', () => {
       const selectEl = document.querySelector('[data-name="loginClass"]');
       const chosen = selectEl && selectEl.dataset.value ? selectEl.dataset.value : 'HSC';
-      window.location.href = `demo.html?class=${encodeURIComponent(chosen)}`;
+      demoStartBtn.classList.add('is-loading');
+      demoStartBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>ডেমো প্রস্তুত হচ্ছে...</span>';
+      setTimeout(() => {
+        window.location.href = `demo.html?class=${encodeURIComponent(chosen)}`;
+      }, 420);
     });
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   const googleLoginBtn = document.getElementById('googleLoginBtn');

@@ -1,0 +1,477 @@
+/* ==========================================================================
+   প্রস্তুতি (Prostuti) — Redesigned Pricing Page Styles
+   ========================================================================== */
+
+.pricing-hero {
+  padding-top: calc(var(--nav-height) + clamp(2.5rem, 5vw, 4.2rem));
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(14, 165, 233, 0.14), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+}
+
+/* Segmented Billing Toggle with Gliding Pill */
+.billing-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-solid);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-top: 1.75rem;
+}
+
+.billing-pill-bg {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  bottom: 5px;
+  width: 96px;
+  border-radius: var(--radius-pill);
+  background: var(--grad-brand);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  transition: transform 340ms var(--ease), width 340ms var(--ease);
+}
+
+.billing-btn {
+  position: relative;
+  z-index: 2;
+  padding: 0.56rem 1.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 240ms var(--ease);
+}
+
+.billing-btn.is-active {
+  color: #ffffff;
+}
+
+.save-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* 3 Plan Cards */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+  align-items: stretch;
+  margin-top: 2.5rem;
+}
+
+.plan-card {
+  position: relative;
+  background: var(--surface-solid);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease), border-color 360ms var(--ease);
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.plan-card.is-featured {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+    linear-gradient(135deg, #0ea5e9, #4f46e5, #38bdf8) border-box;
+  box-shadow: 0 24px 54px rgba(2, 132, 199, 0.16);
+  transform: scale(1.03);
+}
+
+.plan-card.is-featured:hover {
+  transform: scale(1.03) translateY(-6px);
+}
+
+.plan-card.is-premium {
+  background: linear-gradient(155deg, #0f1f33 0%, #162944 100%);
+  color: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.plan-card.is-premium .plan-desc,
+.plan-card.is-premium .plan-note,
+.plan-card.is-premium .plan-features li {
+  color: #cbd5e1;
+}
+
+.plan-card.is-recommended {
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.3), var(--shadow-lg);
+}
+
+.plan-float-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.28rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-brand);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.3);
+}
+
+.plan-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.plan-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.plan-desc {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.plan-price-box {
+  margin-block: 1.35rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-card.is-premium .plan-price-box {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.plan-price {
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.plan-period {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-card.is-premium .plan-period {
+  color: #94a3b8;
+}
+
+.plan-demo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--cyan-deep);
+  margin-left: auto;
+}
+
+[data-theme="dark"] .plan-demo-tag {
+  color: #38bdf8;
+}
+
+.plan-price-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.32rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.14);
+  color: #0ea5e9;
+}
+
+.plan-note {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.plan-features li svg {
+  width: 17px;
+  height: 17px;
+  color: var(--emerald);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.plan-expand-btn {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cyan-deep);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.pricing-user-note {
+  margin-top: 1.8rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Comparison Table */
+.compare-wrap {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.compare-scroll {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.95rem 1.1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  left: 0;
+  background: var(--surface-solid);
+  z-index: 2;
+}
+
+.compare-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-soft);
+  font-weight: 700;
+  z-index: 3;
+}
+
+.compare-table thead th:first-child {
+  z-index: 4;
+}
+
+.compare-group-row td {
+  background: rgba(14, 165, 233, 0.08) !important;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.84rem;
+}
+
+[data-theme="dark"] .compare-group-row td {
+  color: #38bdf8;
+}
+
+.compare-std-col {
+  background: rgba(14, 165, 233, 0.05);
+}
+
+.compare-table tbody tr:hover td {
+  background: rgba(14, 165, 233, 0.04);
+}
+
+/* Mobile Plan Switcher for Comparison */
+.compare-mobile-tabs {
+  display: none;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Mini Plan Recommender Quiz */
+.recommender-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-md);
+}
+
+.rec-q-row {
+  margin-top: 1.25rem;
+}
+
+.rec-q-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.rec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.rec-chip {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--bg-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 220ms var(--ease);
+}
+
+.rec-chip.is-selected {
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.rec-result-box {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* One-Shot Book Horizontal Banner */
+.book-banner-card {
+  background: linear-gradient(125deg, #0f2537 0%, #173b5c 100%);
+  color: #ffffff;
+  border-radius: 26px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.book-thumbs {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.book-mini-thumb {
+  width: 72px;
+  height: 96px;
+  border-radius: 10px;
+  padding: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Sticky Mobile Bottom CTA */
+.pricing-mobile-sticky {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-card.is-featured {
+    transform: none;
+  }
+
+  .plan-card.is-featured:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 767px) {
+  .plan-card.is-collapsed .plan-features li:nth-child(n+4) {
+    display: none;
+  }
+
+  .plan-expand-btn {
+    display: inline-block;
+  }
+
+  .compare-mobile-tabs {
+    display: flex;
+  }
+
+  .pricing-mobile-sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: var(--surface-solid);
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 -10px 30px rgba(15, 37, 55, 0.14);
+    transform: translateY(100%);
+    transition: transform 280ms var(--ease);
+  }
+
+  .pricing-mobile-sticky.is-visible {
+    transform: translateY(0);
+  }
+}
