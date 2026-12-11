@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লগ ইন — প্রস্তুতি</title>
+  <meta name="description" content="প্রস্তুতিতে স্বাগতম। ডেমো অ্যাকাউন্টে পড়া, পরীক্ষা ও নিজের অগ্রগতি ঘুরে দেখুন।" />
+  <meta property="og:title" content="লগ ইন — প্রস্তুতি" />
+  <meta property="og:description" content="আপনার গল্পের পরের অধ্যায় এখান থেকেই।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bn_BD" />
+
+  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('prostuti-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="login-body">
+  <main class="login-split">
+    <!-- ====================================================================
+         Left Brand Showcase Panel
+         ==================================================================== -->
+    <section class="login-left" aria-label="প্রস্তুতি পরিচিতি">
+      <div class="login-blob login-blob-1" aria-hidden="true"></div>
+      <div class="login-blob login-blob-2" aria-hidden="true"></div>
+
+      <div class="login-left-top">
+        <a href="index.html" class="brand" aria-label="প্রস্তুতি হোম">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="book-open"></i>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">প্রস্তুতি</span>
+            <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="login-left-main">
+        <p class="login-eyebrow">প্রতিদিন একটু, লক্ষ্যের একটু কাছে</p>
+        <h1 class="login-heading">
+          আপনার গল্পের<br />
+          পরের অধ্যায়<br />
+          <span class="gradient-text">এখান থেকেই।</span>
+        </h1>
+        <p class="login-subtext">
+          শেখার ইচ্ছেটুকু নিয়ে আসুন। বাকিটা আমরা একসঙ্গে গুছিয়ে নেব।
+        </p>
+      </div>
+
+      <div class="login-left-bottom">
+        প্রস্তুতি · <span class="en">Biswas IT Firm</span>-এর একটি উদ্যোগ
+      </div>
+
+      <!-- Floating Animated Book Card with Sparkle Badge -->
+      <div class="login-float-book" aria-hidden="true">
+        <i data-lucide="book-open" class="book-center-icon"></i>
+        <div class="login-sparkle-badge">
+          <i data-lucide="sparkles"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Right Login & Demo Form Panel
+         ==================================================================== -->
+    <section class="login-right" aria-label="লগ ইন ফর্ম">
+      <div class="login-topbar">
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন"
+          aria-pressed="false"
+        >
+          <span class="sky-arcs" aria-hidden="true"></span>
+          <span class="sky-clouds" aria-hidden="true">
+            <span class="c-back c1"></span>
+            <span class="c2"></span>
+            <span class="c3"></span>
+            <span class="c4"></span>
+            <span class="c5"></span>
+          </span>
+          <span class="sky-stars" aria-hidden="true">
+            <span class="s1"></span>
+            <span class="s2"></span>
+            <span class="s3"></span>
+            <span class="s4"></span>
+            <span class="s5"></span>
+          </span>
+          <span class="sky-knob" aria-hidden="true">
+            <span class="knob-crater cr1"></span>
+            <span class="knob-crater cr2"></span>
+            <span class="knob-crater cr3"></span>
+          </span>
+        </button>
+        <a href="index.html" class="back-home-link">
+          <i data-lucide="arrow-left"></i>
+          <span>হোমে ফিরুন</span>
+        </a>
+      </div>
+
+      <div class="login-card-wrap">
+        <div class="welcome-pill login-stagger ls-1">প্রস্তুতিতে স্বাগতম</div>
+
+        <h2 class="login-form-title login-stagger ls-2">শেখা শুরু হোক।</h2>
+        <p class="login-form-sub login-stagger ls-3">
+          ডেমোতে পড়া, পরীক্ষা ও নিজের অগ্রগতি ঘুরে দেখুন।
+        </p>
+
+        <!-- Custom Dropdown in Demo Form -->
+        <div class="login-select-block login-stagger ls-4">
+          <div class="custom-select" data-custom-select data-name="loginClass">
+            <span class="custom-select-label" id="loginClassLabel">আপনার ক্লাস/পরীক্ষা বেছে নিন</span>
+            <button
+              type="button"
+              class="custom-select-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-labelledby="loginClassLabel"
+            >
+              <span class="custom-select-value">
+                <i data-lucide="graduation-cap"></i>
+                <span class="custom-select-text"><span class="en">HSC</span> (উচ্চ মাধ্যমিক)</span>
+              </span>
+              <i data-lucide="chevron-down" class="custom-select-chevron"></i>
+            </button>
+            <ul class="custom-select-panel" role="listbox" tabindex="-1">
+              <li class="custom-select-option" role="option" data-value="ক্লাস ৮" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="book-open"></i>
+                  <span>ক্লাস ৮</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option" role="option" data-value="SSC" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="award"></i>
+                  <span><span class="en">SSC</span> (মাধ্যমিক)</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option is-selected" role="option" data-value="HSC" aria-selected="true">
+                <span class="option-left">
+                  <i data-lucide="graduation-cap"></i>
+                  <span><span class="en">HSC</span> (উচ্চ মাধ্যমিক)</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option" role="option" data-value="অনার্স" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="sparkles"></i>
+                  <span>অনার্স</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary login-demo-btn login-stagger ls-5" id="demoStartBtn">
+          <i data-lucide="book-open"></i>
+          <span>ডেমো অ্যাকাউন্টে শুরু করুন</span>
+        </button>
+
+        <div class="login-divider login-stagger ls-5">
+          <span>অথবা আপনার অ্যাকাউন্ট</span>
+        </div>
+
+        <form id="loginForm" class="login-stagger ls-6" novalidate>
+          <div class="phone-field-wrap">
+            <label for="phoneInput" class="phone-field-label">আপনার মোবাইল নম্বর</label>
+            <div class="phone-input-group">
+              <span class="phone-prefix">+৮৮</span>
+              <input
+                type="tel"
+                id="phoneInput"
+                class="phone-input"
+                placeholder="01XXXXXXXXX"
+                inputmode="numeric"
+                maxlength="11"
+                autocomplete="tel-national"
+              />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-otp-disabled" disabled aria-disabled="true">
+            <i data-lucide="phone"></i>
+            <span><span class="en">OTP</span> সেবা সংযুক্ত নয়</span>
+          </button>
+
+          <button type="button" class="btn btn-google" id="googleLoginBtn">
+            <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            <span><span class="en">Google</span> দিয়ে চালিয়ে যান</span>
+          </button>
+        </form>
+
+        <div class="login-security-note login-stagger ls-7">
+          <i data-lucide="shield-check"></i>
+          <span>ডেমো দেখতে ফোন বা পেমেন্ট প্রয়োজন নেই।</span>
+        </div>
+
+        <p class="login-terms login-stagger ls-8">
+          চালিয়ে গেলে আপনি আমাদের <a href="index.html#faq">ব্যবহারের শর্ত</a> এবং <a href="index.html#faq">গোপনীয়তা নীতি</a> মেনে নিচ্ছেন।
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="sparkles" aria-hidden="true"></i>
+    <span id="toastMessage">বার্তা</span>
+  </div>
+
+  <!-- Libraries via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রস্তুতি — স্মার্ট প্রস্তুতি, নিশ্চিন্ত পরীক্ষা</title>
+  <meta name="description" content="কী পড়বেন, কীভাবে শিখবেন, কতটা এগোলেন—সব এক জায়গায়। বাংলায় সহজ শেখা, নিজের মতো শিডিউল, AI টিউটর ও ওয়ান শট বই নিয়ে প্রস্তুতি।" />
+  <meta property="og:title" content="প্রস্তুতি — স্মার্ট প্রস্তুতি, নিশ্চিন্ত পরীক্ষা" />
+  <meta property="og:description" content="নিজের গতিতে পড়ুন, বুঝুন, আত্মবিশ্বাস নিয়ে এগিয়ে যান।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bn_BD" />
+
+  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('prostuti-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">মূল অংশে যান</a>
+
+  <!-- 1. Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ======================================================================
+       Navbar
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="প্রস্তুতি হোম">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="book-open"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">প্রস্তুতি</span>
+          <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links (no icons on desktop as requested) -->
+      <nav class="nav-links" aria-label="প্রধান নেভিগেশন">
+        <a href="#subjects" class="nav-link" data-spy="subjects">আমাদের বিষয়</a>
+        <a href="#how-it-works" class="nav-link" data-spy="how-it-works">কীভাবে শিখবেন</a>
+        <a href="#books" class="nav-link" data-spy="books">ওয়ান শট বই</a>
+        <a href="#features" class="nav-link" data-spy="features">প্ল্যানসমূহ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন"
+          aria-pressed="false"
+        >
+          <span class="sky-arcs" aria-hidden="true"></span>
+          <span class="sky-clouds" aria-hidden="true">
+            <span class="c-back c1"></span>
+            <span class="c2"></span>
+            <span class="c3"></span>
+            <span class="c4"></span>
+            <span class="c5"></span>
+          </span>
+          <span class="sky-stars" aria-hidden="true">
+            <span class="s1"></span>
+            <span class="s2"></span>
+            <span class="s3"></span>
+            <span class="s4"></span>
+            <span class="s5"></span>
+          </span>
+          <span class="sky-knob" aria-hidden="true">
+            <span class="knob-crater cr1"></span>
+            <span class="knob-crater cr2"></span>
+            <span class="knob-crater cr3"></span>
+          </span>
+        </button>
+        <a href="login.html" class="nav-login">লগ ইন</a>
+        <a href="demo.html" class="btn btn-primary btn-sm">ফ্রি ডেমো</a>
+      </div>
+
+      <!-- Mobile Controls: Theme Toggle + Stylish Hamburger -->
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <button
+          type="button"
+          class="theme-toggle mobile-only-toggle"
+          data-theme-toggle
+          aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন"
+          aria-pressed="false"
+        >
+          <span class="sky-arcs" aria-hidden="true"></span>
+          <span class="sky-clouds" aria-hidden="true">
+            <span class="c-back c1"></span>
+            <span class="c2"></span>
+            <span class="c3"></span>
+            <span class="c4"></span>
+            <span class="c5"></span>
+          </span>
+          <span class="sky-stars" aria-hidden="true">
+            <span class="s1"></span>
+            <span class="s2"></span>
+            <span class="s3"></span>
+            <span class="s4"></span>
+            <span class="s5"></span>
+          </span>
+          <span class="sky-knob" aria-hidden="true">
+            <span class="knob-crater cr1"></span>
+            <span class="knob-crater cr2"></span>
+            <span class="knob-crater cr3"></span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="মেনু খুলুন"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay & Right Slide-in Menu -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside
+    class="mobile-drawer"
+    id="mobileDrawer"
+    aria-label="মোবাইল নেভিগেশন"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <a href="#top" class="brand drawer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="book-open"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">প্রস্তুতি</span>
+          <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
+        </span>
+      </a>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="মেনু বন্ধ করুন">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="মোবাইল মেনু লিংক">
+      <a href="#top" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="house"></i></span>
+        <span>হোম</span>
+      </a>
+      <a href="#subjects" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="book-open"></i></span>
+        <span>আমাদের বিষয়</span>
+      </a>
+      <a href="#features" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="sparkles"></i></span>
+        <span>প্রস্তুতির সবকিছু</span>
+      </a>
+      <a href="#how-it-works" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="route"></i></span>
+        <span>কীভাবে শিখবেন</span>
+      </a>
+      <a href="#ai-tutor" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="bot"></i></span>
+        <span>AI টিউটর</span>
+      </a>
+      <a href="#books" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="library"></i></span>
+        <span>ওয়ান শট বই</span>
+      </a>
+      <a href="#faq" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="circle-help"></i></span>
+        <span>জিজ্ঞাসা (FAQ)</span>
+      </a>
+      <a href="login.html" class="drawer-link">
+        <span class="drawer-icon"><i data-lucide="log-in"></i></span>
+        <span>লগ ইন</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="demo.html" class="btn btn-primary btn-lg">
+        <span>ফ্রি ডেমো শুরু করুন</span>
+        <i data-lucide="arrow-right"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. Hero Section
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>আপনার স্বপ্নের পথে, প্রতিদিন</span>
+          </div>
+
+          <h1 class="heading-xl hero-title">
+            <span class="word">প্রস্তুতি</span>
+            <span class="word">হোক</span>
+            <span class="word">স্মার্ট,</span>
+            <br />
+            <span class="word">পরীক্ষা</span>
+            <span class="word">হোক</span>
+            <span class="word highlight-wrap">
+              <span class="gradient-text">নিশ্চিন্ত।</span>
+              <svg class="highlight-underline" viewBox="0 0 220 14" fill="none" aria-hidden="true">
+                <path
+                  d="M3 10.5C58 2.5 148 1.5 217 8.5"
+                  stroke="#38bdf8"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="lead hero-lead">
+            কী পড়বেন, কীভাবে শিখবেন, কতটা এগোলেন—সব এক জায়গায়। নিজের গতিতে পড়ুন, বুঝুন, আত্মবিশ্বাস নিয়ে এগিয়ে যান।
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="demo.html" class="btn btn-primary btn-lg">ফ্রি ডেমো শুরু করুন</a>
+            <a href="demo.html" class="btn-ghost-play">
+              <span class="play-circle" aria-hidden="true">
+                <i data-lucide="play"></i>
+              </span>
+              <span>ডেমো ঘুরে দেখুন</span>
+            </a>
+          </div>
+
+          <div class="hero-checks">
+            <span class="hero-check-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>ক্রেডিট কার্ড লাগবে না</span>
+            </span>
+            <span class="hero-check-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>শেখা শুরু হোক আজই</span>
+            </span>
+          </div>
+
+          <div class="hero-class-picker">
+            <div class="class-picker-row" role="group" aria-label="আপনার শ্রেণি নির্বাচন করুন">
+              <span class="class-picker-label">আমি পড়ছি</span>
+              <button type="button" class="class-chip" data-class="ক্লাস ৮">ক্লাস ৮</button>
+              <button type="button" class="class-chip" data-class="SSC"><span class="en">SSC</span></button>
+              <button type="button" class="class-chip active" data-class="HSC"><span class="en">HSC</span></button>
+              <button type="button" class="class-chip" data-class="অনার্স">অনার্স</button>
+            </div>
+            <p class="class-picker-note" id="classPickerNote">
+              HSC বাংলা, ইংরেজি ও ICT দিয়ে ডেমো শুরু করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Phone Mockup & Parallax Floating Cards -->
+        <div class="hero-visual">
+          <div class="phone-halo" aria-hidden="true"></div>
+          <div class="phone-dots" aria-hidden="true"></div>
+
+          <!-- Floating Top-Left Card -->
+          <div class="hero-float-card hero-float-left" data-parallax="0.18">
+            <div class="float-icon green" aria-hidden="true">
+              <i data-lucide="check"></i>
+            </div>
+            <div>
+              <div class="float-title">একটু একটু করেই, অনেকটা!</div>
+              <div class="float-sub">আপনার শেখার সঙ্গী প্রস্তুতি</div>
+            </div>
+          </div>
+
+          <!-- Phone Frame -->
+          <div class="phone-float-wrap">
+            <div class="phone-mockup" aria-label="প্রস্তুতি মোবাইল অ্যাপের নমুনা">
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span>৯:৪১</span>
+                  <div class="phone-status-icons" aria-hidden="true">
+                    <i data-lucide="signal"></i>
+                    <i data-lucide="wifi"></i>
+                    <i data-lucide="battery-full"></i>
+                  </div>
+                </div>
+
+                <div class="phone-app-head">
+                  <div class="phone-brand">
+                    <i data-lucide="book-open"></i>
+                    <span>প্রস্তুতি</span>
+                  </div>
+                  <div class="phone-avatar" aria-hidden="true">অ</div>
+                </div>
+
+                <div class="phone-greet-sub">আজকের ছোট্ট পদক্ষেপ</div>
+                <div class="phone-greet-title">
+                  <span>নতুন সকাল</span>
+                  <i data-lucide="sun" aria-hidden="true"></i>
+                </div>
+
+                <div class="phone-mission-card">
+                  <div class="mission-tag">
+                    <i data-lucide="target"></i>
+                    <span>আজকের মিশন</span>
+                  </div>
+                  <div class="mission-title">একটু পড়া, একটু এগোনো।</div>
+                  <div class="mission-sub">পড়ুন · রিভিশন দিন · নিজেকে যাচাই করুন</div>
+                  <div class="mission-progress-track">
+                    <div class="mission-progress-fill"></div>
+                  </div>
+                  <div class="mission-bottom">
+                    <span class="mission-count">১/৩টি সম্পন্ন</span>
+                    <a href="login.html" class="mission-btn">চলুন শুরু করি</a>
+                  </div>
+                </div>
+
+                <div class="phone-list-head">
+                  <span>আজ কী শিখব?</span>
+                  <span>শিডিউল</span>
+                </div>
+
+                <div class="phone-task">
+                  <div class="task-icon violet" aria-hidden="true">
+                    <i data-lucide="monitor"></i>
+                  </div>
+                  <div class="task-body">
+                    <div class="task-title">সংখ্যা পদ্ধতির বেসিক</div>
+                    <div class="task-meta"><span class="en">ICT</span> · ২০ মিনিট</div>
+                  </div>
+                  <i data-lucide="check-circle-2" class="task-check" aria-hidden="true"></i>
+                </div>
+
+                <div class="phone-task">
+                  <div class="task-icon mint" aria-hidden="true">
+                    <i data-lucide="layers"></i>
+                  </div>
+                  <div class="task-body">
+                    <div class="task-title">আজকের ফ্ল্যাশ কার্ড</div>
+                    <div class="task-meta">ইংরেজি · ১০ মিনিট</div>
+                  </div>
+                </div>
+
+                <div class="phone-task">
+                  <div class="task-icon amber" aria-hidden="true">
+                    <i data-lucide="clipboard-check"></i>
+                  </div>
+                  <div class="task-body">
+                    <div class="task-title">একটু <span class="en">MCQ</span> অনুশীলন</div>
+                    <div class="task-meta">বাংলা · ১৫ মিনিট</div>
+                  </div>
+                </div>
+
+                <div class="phone-bottom-nav" aria-hidden="true">
+                  <div class="phone-tab active">
+                    <i data-lucide="book-open"></i>
+                    <span>পড়ো</span>
+                  </div>
+                  <div class="phone-tab">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>পরীক্ষা</span>
+                  </div>
+                  <div class="phone-tab">
+                    <i data-lucide="sparkles"></i>
+                    <span><span class="en">AI</span> টিউটর</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Bottom-Right Card -->
+          <div class="hero-float-card hero-float-right" data-parallax="-0.15">
+            <div class="float-icon purple" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <div>
+              <div class="float-title">প্রশ্ন করতে দ্বিধা কেন?</div>
+              <div class="float-sub">বোঝার জন্য, পাশে <span class="en">AI</span> টিউটর</div>
+            </div>
+          </div>
+
+          <p class="phone-caption">অ্যাপের নমুনা ইন্টারফেস</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Trust Strip
+         ==================================================================== -->
+    <section class="trust-strip" aria-label="মূল সুবিধাসমূহ">
+      <div class="container trust-grid">
+        <div class="trust-item reveal stagger-1">
+          <i data-lucide="graduation-cap"></i>
+          <span>বাংলায় সহজ শেখা</span>
+        </div>
+        <div class="trust-item reveal stagger-2">
+          <i data-lucide="calendar"></i>
+          <span>নিজের মতো শিডিউল</span>
+        </div>
+        <div class="trust-item reveal stagger-3">
+          <i data-lucide="shield-check"></i>
+          <span>চাপ কম, আত্মবিশ্বাস বেশি</span>
+        </div>
+        <div class="trust-item reveal stagger-4">
+          <i data-lucide="book-open"></i>
+          <span>মোবাইলেই পুরো প্রস্তুতি</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Subjects Section
+         ==================================================================== -->
+    <section class="section" id="subjects">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="reveal">
+            <div class="eyebrow">আপনার পড়ার টেবিল</div>
+            <h2 class="heading-lg">
+              ছোট্ট শুরু,<br />
+              বড় স্বপ্নের প্রস্তুতি।
+            </h2>
+          </div>
+          <p class="lead header-right reveal stagger-2">
+            বাংলা, ইংরেজি ও <span class="en">ICT</span>-এর বাছাই করা নমুনা টপিক দিয়ে শুরু করুন। ধীরে ধীরে নিজের শেখার ছন্দ খুঁজে নিন।
+          </p>
+        </div>
+
+        <div class="subjects-grid">
+          <!-- Subject 1: Bangla -->
+          <article class="subject-card reveal stagger-1">
+            <div class="subject-card-top">
+              <div class="subject-icon rose" aria-hidden="true">
+                <i data-lucide="pen-tool"></i>
+              </div>
+              <span class="subject-level js-level-badge">HSC</span>
+            </div>
+            <h3 class="heading-md">বাংলা</h3>
+            <p class="subject-subtitle">ভাষায়, ভাবনায়, প্রকাশে</p>
+            <p class="subject-desc">
+              সাহিত্যের ভাব আর ব্যাকরণের বুনিয়াদ—সহজ বোঝায়।
+            </p>
+            <a href="demo.html?subject=bangla" class="subject-footer">
+              <span>নমুনা টপিকগুলো পড়ুন</span>
+              <i data-lucide="book-open"></i>
+            </a>
+          </article>
+
+          <!-- Subject 2: English -->
+          <article class="subject-card reveal stagger-2">
+            <div class="subject-card-top">
+              <div class="subject-icon mint" aria-hidden="true">
+                <i data-lucide="languages"></i>
+              </div>
+              <span class="subject-level js-level-badge">HSC</span>
+            </div>
+            <h3 class="heading-md">ইংরেজি</h3>
+            <p class="subject-subtitle en">Learn a little. Grow a lot.</p>
+            <p class="subject-desc">
+              <span class="en">Grammar</span> থেকে <span class="en">communication</span>—চর্চা হোক প্রতিদিন।
+            </p>
+            <a href="demo.html?subject=english" class="subject-footer">
+              <span>নমুনা টপিকগুলো পড়ুন</span>
+              <i data-lucide="book-open"></i>
+            </a>
+          </article>
+
+          <!-- Subject 3: ICT -->
+          <article class="subject-card reveal stagger-3">
+            <div class="subject-card-top">
+              <div class="subject-icon indigo" aria-hidden="true">
+                <i data-lucide="monitor"></i>
+              </div>
+              <span class="subject-level js-level-badge">HSC</span>
+            </div>
+            <h3 class="heading-md">তথ্য ও যোগাযোগ প্রযুক্তি</h3>
+            <p class="subject-subtitle">প্রযুক্তি এবার সহজ হোক</p>
+            <p class="subject-desc">
+              সংখ্যা পদ্ধতি, ওয়েব আর লজিক—জটিলতার জট খুলে।
+            </p>
+            <a href="demo.html?subject=ict" class="subject-footer">
+              <span>নমুনা টপিকগুলো পড়ুন</span>
+              <i data-lucide="book-open"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Feature Grid (8 features)
+         ==================================================================== -->
+    <section class="section section-soft bg-grain" id="features">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="eyebrow">পড়ার পুরো পথে, আপনার পাশে</div>
+          <h2 class="heading-lg">
+            শুধু পড়া নয়,<br />
+            প্রস্তুতির সবকিছু।
+          </h2>
+          <p class="lead">
+            একই সঙ্গে পড়া, অনুশীলন, ভুল থেকে শেখা আর এগিয়ে যাওয়ার হিসাব।
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal stagger-1">
+            <div class="feature-icon cyan" aria-hidden="true">
+              <i data-lucide="calendar-days"></i>
+            </div>
+            <h3 class="feature-title">আজ কী পড়বেন? জানা থাকুক।</h3>
+            <p class="feature-desc">
+              পরীক্ষার দিন আর আপনার সময় ধরে সাজানো পড়ার শিডিউল।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-2">
+            <div class="feature-icon indigo" aria-hidden="true">
+              <i data-lucide="book-open"></i>
+            </div>
+            <h3 class="feature-title">বুঝে পড়ুন, মনে রাখুন</h3>
+            <p class="feature-desc">
+              সংজ্ঞা, সহজ উদাহরণ আর ছোট ছোট যাচাই—একটি টপিক একবারে।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-3">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <i data-lucide="clipboard-check"></i>
+            </div>
+            <h3 class="feature-title">পরীক্ষার আগেই পরীক্ষা</h3>
+            <p class="feature-desc">
+              নিজের মতো <span class="en">MCQ</span> ও সৃজনশীল অনুশীলনে বুঝে নিন প্রস্তুতি।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-4">
+            <div class="feature-icon amber" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="feature-title">প্রশ্নে থেমে যাবেন না</h3>
+            <p class="feature-desc">
+              <span class="en">AI</span> টিউটরের কাছে প্রশ্ন করুন। বুঝে নিন ধাপে ধাপে।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-5">
+            <div class="feature-icon rose" aria-hidden="true">
+              <i data-lucide="headphones"></i>
+            </div>
+            <h3 class="feature-title">কানে শুনেও শেখা যায়</h3>
+            <p class="feature-desc">
+              চ্যাপ্টারের সারাংশ শুনে নিন। সঙ্গে থাকুক পুরো ট্রান্সক্রিপ্ট।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-6">
+            <div class="feature-icon teal" aria-hidden="true">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3 class="feature-title">যা শিখলেন, ভুলবেন কম</h3>
+            <p class="feature-desc">
+              ঠিক সময়ে ফ্ল্যাশ কার্ড রিভিউ, দীর্ঘদিন মনে রাখার অভ্যাস।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-7">
+            <div class="feature-icon violet" aria-hidden="true">
+              <i data-lucide="file-x-2"></i>
+            </div>
+            <h3 class="feature-title">ভুলই হোক শেখার পথ</h3>
+            <p class="feature-desc">
+              কোথায় ভুল হলো, কেন হলো—ব্যাখ্যা থাকুক ভুলের খাতায়।
+            </p>
+          </article>
+
+          <article class="feature-card reveal stagger-8">
+            <div class="feature-icon sky" aria-hidden="true">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <h3 class="feature-title">উন্নতিটা চোখেই দেখুন</h3>
+            <p class="feature-desc">
+              পড়ার সময়, পরীক্ষার ফল আর নিজের অগ্রগতি—এক জায়গায়।
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Personal Learning Path
+         ==================================================================== -->
+    <section class="section" id="how-it-works">
+      <div class="container path-grid">
+        <div class="path-left reveal reveal-left">
+          <div class="eyebrow">শুরুটা সহজই হোক</div>
+          <h2 class="heading-lg">
+            আপনার জন্য সাজানো,<br />
+            আপনার গতিতে শেখা।
+          </h2>
+          <p class="lead">
+            বড় পরিকল্পনা নয়, আজকের ছোট্ট কাজটি দিয়েই শুরু।
+          </p>
+          <a href="demo.html" class="btn btn-primary btn-lg">আমার প্রস্তুতি সাজাই</a>
+        </div>
+
+        <div class="path-steps">
+          <div class="path-step reveal stagger-1">
+            <div class="path-step-icon" aria-hidden="true">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <div>
+              <h3 class="path-step-title">আপনার লক্ষ্যটা জানান</h3>
+              <p class="path-step-desc">
+                কোন ক্লাসে পড়েন, পরীক্ষা কবে, দিনে কতটা সময়—শুধু এটুকুই।
+              </p>
+            </div>
+          </div>
+
+          <div class="path-step reveal stagger-2">
+            <div class="path-step-icon" aria-hidden="true">
+              <i data-lucide="calendar-days"></i>
+            </div>
+            <div>
+              <h3 class="path-step-title">পেয়ে যান নিজের শিডিউল</h3>
+              <p class="path-step-desc">
+                আপনার সময় আর লক্ষ্য মিলিয়ে আজকের কাজ সাজানো থাকবে।
+              </p>
+            </div>
+          </div>
+
+          <div class="path-step reveal stagger-3">
+            <div class="path-step-icon" aria-hidden="true">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <div>
+              <h3 class="path-step-title">পড়ুন। যাচাই করুন। এগিয়ে যান।</h3>
+              <p class="path-step-desc">
+                টপিক শেষে অনুশীলন, ভুলের ব্যাখ্যা আর অগ্রগতির পরিষ্কার ছবি।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. AI Tutor Section
+         ==================================================================== -->
+    <section class="section section-soft bg-grain" id="ai-tutor">
+      <div class="container tutor-grid">
+        <!-- Interactive Chat Preview Card -->
+        <div class="tutor-card reveal reveal-left">
+          <div class="tutor-card-head">
+            <div class="tutor-profile">
+              <div class="tutor-avatar" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <div>
+                <div class="tutor-name">আপনার <span class="en">AI</span> টিউটর</div>
+                <div class="tutor-sub">একটি নমুনা কথোপকথন</div>
+              </div>
+            </div>
+            <span class="tutor-badge">প্রিভিউ</span>
+          </div>
+
+          <div class="chat-bubble-user" id="tutorQuestion">
+            <span>বাইনারিতে ১০ মানে কি দশ?</span>
+            <i data-lucide="help-circle" aria-hidden="true"></i>
+          </div>
+
+          <div class="chat-bubble-ai">
+            <div class="ai-resp-head">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span id="tutorGreeting">দারুণ প্রশ্ন! একটা সহজ উদাহরণ ভাবুন।</span>
+            </div>
+            <p class="ai-resp-text" id="tutorAnswer">
+              দশমিক পদ্ধতিতে ভিত্তি ১০, কিন্তু বাইনারিতে ভিত্তি ২। তাই বাইনারি ১০ = (১ × ২¹) + (০ × ২⁰) = ২।
+            </p>
+            <div class="ai-source-chip">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span id="tutorSource">নমুনা পাঠ: সংখ্যা পদ্ধতি</span>
+            </div>
+          </div>
+
+          <div class="tutor-card-foot">
+            <button type="button" class="tutor-example-btn" id="toggleTutorExample">
+              <i data-lucide="refresh-cw"></i>
+              <span>আরেকটি উদাহরণ দেখি</span>
+            </button>
+            <i data-lucide="lightbulb" class="tutor-foot-icon" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="tutor-right reveal reveal-right">
+          <div class="eyebrow">
+            <i data-lucide="sparkles"></i>
+            <span>প্রশ্ন করুন, নিশ্চিন্তে</span>
+          </div>
+          <h2 class="heading-lg">
+            একবারে না বুঝলে?<br />
+            আবার বুঝিয়ে দেবে।
+          </h2>
+          <p class="lead">
+            পড়ার সময় আটকে গেলে সাহায্য নিন। সরাসরি উত্তর মুখস্থ নয়—ধাপে ধাপে বোঝা আর নিজের চিন্তা করার অভ্যাস।
+          </p>
+
+          <ul class="tutor-checklist">
+            <li class="tutor-check">
+              <i data-lucide="check"></i>
+              <span>সহজ বাংলায়, জীবনের উদাহরণ দিয়ে</span>
+            </li>
+            <li class="tutor-check">
+              <i data-lucide="check"></i>
+              <span>আপনার পড়ার টপিকের সাথে মিলিয়ে</span>
+            </li>
+            <li class="tutor-check">
+              <i data-lucide="check"></i>
+              <span>উত্তরের সাথে শেখার উৎস</span>
+            </li>
+          </ul>
+
+          <a href="demo.html#tutor" class="btn btn-primary btn-lg">টিউটরের ডেমো দেখুন</a>
+          <p class="tutor-note">
+            এখানে নমুনা উত্তর দেখানো হয়েছে। লাইভ <span class="en">AI provider</span> সংযোগ প্রয়োজন।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Books Section (3D Hover Tilt)
+         ==================================================================== -->
+    <section class="section" id="books">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="reveal">
+            <div class="eyebrow">শেষ মুহূর্তের ভালো বন্ধু</div>
+            <h2 class="heading-lg">
+              একবার চোখ বুলিয়ে,<br />
+              আরেকটু আত্মবিশ্বাস।
+            </h2>
+          </div>
+          <div class="header-right reveal stagger-2">
+            <p class="lead">
+              মূল ধারণা, জরুরি সূত্র আর ছোট অনুশীলন—ওয়ান শট বইয়ে গুছিয়ে নিন রিভিশন।
+            </p>
+            <a href="demo.html#books" class="btn-link-arrow" style="margin-top: 0.7rem;">
+              <span>বইগুলো ঘুরে দেখুন</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="books-grid">
+          <!-- Book 1: Bangla -->
+          <article class="book-item reveal stagger-1">
+            <a href="login.html" class="book-stage" aria-label="বাংলা: ভাষা ও সাহিত্য ওয়ান শট বই">
+              <div class="book-cover bangla">
+                <div class="book-top-row">
+                  <span class="book-brand">প্রস্তুতি</span>
+                  <span class="book-badge">HSC</span>
+                </div>
+                <div class="book-mid">
+                  <div class="book-eyebrow">ওয়ান শট রিভিশন</div>
+                  <div class="book-title">বাংলা</div>
+                  <div class="book-subtitle">ভাষার সৌন্দর্য, ভাবনার গভীরে</div>
+                </div>
+                <div class="book-art" aria-hidden="true">
+                  <span class="book-art-ring"></span>
+                  <span class="book-art-ring r2"></span>
+                  <span class="book-art-dot"></span>
+                  <i data-lucide="feather"></i>
+                </div>
+                <div class="book-foot-row">
+                  <span>এক বইয়ে মূল বিষয়গুলো</span>
+                  <span>নমুনা সংস্করণ</span>
+                </div>
+              </div>
+            </a>
+            <h3 class="book-caption-title">বাংলা: ভাষা ও সাহিত্য</h3>
+            <p class="book-caption-sub">ফ্রি নমুনা প্রিভিউ</p>
+          </article>
+
+          <!-- Book 2: English -->
+          <article class="book-item reveal stagger-2">
+            <a href="login.html" class="book-stage" aria-label="English: Grammar Essentials ওয়ান শট বই">
+              <div class="book-cover english">
+                <div class="book-top-row">
+                  <span class="book-brand">প্রস্তুতি</span>
+                  <span class="book-badge">HSC</span>
+                </div>
+                <div class="book-mid">
+                  <div class="book-eyebrow">ওয়ান শট রিভিশন</div>
+                  <div class="book-title en">English</div>
+                  <div class="book-subtitle en">Understand. Practise. Remember.</div>
+                </div>
+                <div class="book-art" aria-hidden="true">
+                  <span class="book-art-ring"></span>
+                  <span class="book-art-ring r2"></span>
+                  <span class="book-art-dot"></span>
+                  <span class="book-art-glyph">Aa</span>
+                </div>
+                <div class="book-foot-row">
+                  <span>এক বইয়ে মূল বিষয়গুলো</span>
+                  <span>নমুনা সংস্করণ</span>
+                </div>
+              </div>
+            </a>
+            <h3 class="book-caption-title en">English: Grammar Essentials</h3>
+            <p class="book-caption-sub">ফ্রি নমুনা প্রিভিউ</p>
+          </article>
+
+          <!-- Book 3: ICT -->
+          <article class="book-item reveal stagger-3">
+            <a href="login.html" class="book-stage" aria-label="ICT: সংখ্যা পদ্ধতি ও ওয়েব ওয়ান শট বই">
+              <div class="book-cover ict">
+                <div class="book-top-row">
+                  <span class="book-brand">প্রস্তুতি</span>
+                  <span class="book-badge">HSC</span>
+                </div>
+                <div class="book-mid">
+                  <div class="book-eyebrow">ওয়ান শট রিভিশন</div>
+                  <div class="book-title ict-title">তথ্য ও যোগাযোগ প্রযুক্তি</div>
+                  <div class="book-subtitle">সহজ বোঝায়, স্মার্ট প্রস্তুতিতে</div>
+                </div>
+                <div class="book-art" aria-hidden="true">
+                  <span class="book-art-ring"></span>
+                  <span class="book-art-ring r2"></span>
+                  <span class="book-art-dot"></span>
+                  <span class="book-art-code">{ }</span>
+                </div>
+                <div class="book-foot-row">
+                  <span>এক বইয়ে মূল বিষয়গুলো</span>
+                  <span>নমুনা সংস্করণ</span>
+                </div>
+              </div>
+            </a>
+            <h3 class="book-caption-title"><span class="en">ICT:</span> সংখ্যা পদ্ধতি ও ওয়েব</h3>
+            <p class="book-caption-sub">ফ্রি নমুনা প্রিভিউ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. Quote Section
+         ==================================================================== -->
+    <section class="section section-soft bg-grain quote-section">
+      <div class="container">
+        <div class="reveal">
+          <div class="quote-mark" aria-hidden="true">
+            <i data-lucide="quote"></i>
+          </div>
+          <h2 class="quote-title">
+            ভালো ফলের আগে,<br />
+            ভালোভাবে বোঝা।
+          </h2>
+          <p class="quote-desc">
+            এই বিশ্বাস নিয়েই প্রস্তুতি তৈরি হচ্ছে। এটি আমাদের প্রথম ডেমো—আপনার অভিজ্ঞতাই একে আরও ভালো করে তুলবে।
+          </p>
+          <div class="quote-actions">
+            <button type="button" class="btn btn-outline" id="feedbackBtn">আপনার মতামত দিন</button>
+          </div>
+          <p class="quote-footnote">শিক্ষার্থীদের যাচাই করা অভিজ্ঞতা এখানেই যোগ হবে।</p>
+        </div>
+
+        <!-- Bengali Count-Up Stats -->
+        <div class="stats-row reveal stagger-2" aria-label="প্রস্তুতির মূল পরিসংখ্যান">
+          <div class="stat-item">
+            <div class="stat-num" data-count="3" data-suffix="টি">০টি</div>
+            <div class="stat-label">মূল বিষয় (বাংলা, ইংরেজি ও <span class="en">ICT</span>)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="8" data-suffix="টি">০টি</div>
+            <div class="stat-label">স্মার্ট শেখার ফিচার</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="100" data-suffix="%">০%</div>
+            <div class="stat-label">বাংলায় সহজ ও স্পষ্ট ব্যাখ্যা</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. NEW: Testimonials Marquee Section
+         ==================================================================== -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="eyebrow">
+            <i data-lucide="message-square-heart"></i>
+            <span>শিক্ষার্থীদের অভিজ্ঞতা</span>
+          </div>
+          <h2 class="heading-lg">শিক্ষার্থীরা যা বলছে</h2>
+          <p class="lead">
+            প্রতিদিনের ছোট ছোট পদক্ষেপে কীভাবে পড়াশোনা সহজ হয়ে উঠছে, শুনুন তাদের মুখ থেকেই।
+          </p>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <!-- Row 1: Right-to-Left (7 unique cards duplicated for seamless loop) -->
+        <div class="marquee-row row-rtl">
+          <div class="marquee-track" id="marqueeTrack1">
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-blue">তা</div>
+                <div>
+                  <div class="testimonial-name">তানভীর আহমেদ</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৬</span> · ঢাকা</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                আগে <span class="en">ICT</span>-এর সংখ্যা পদ্ধতি দেখলেই ভয় লাগত। <span class="en">AI</span> টিউটরে ধাপে ধাপে উদাহরণ দেখে এখন পুরো অধ্যায়টাই পানির মতো সহজ লাগে।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-indigo">নু</div>
+                <div>
+                  <div class="testimonial-name">নুসরাত জাহান</div>
+                  <div class="testimonial-meta"><span class="en">SSC ২০২৭</span> · চট্টগ্রাম</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                প্রতিদিন ঘুম থেকে উঠে “আজ কী শিখব?” দেখলে আর কী পড়ব তা নিয়ে চিন্তা করতে হয় না। ছোট ছোট মিশনগুলো শেষ করতে দারুণ লাগে।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-teal">রা</div>
+                <div>
+                  <div class="testimonial-name">রাফিউল ইসলাম</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৬</span> · রাজশাহী</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                পরীক্ষার আগের রাতে ওয়ান শট বইগুলো সত্যিই জীবন বাঁচায়। অপ্রয়োজনীয় কথা বাদ দিয়ে শুধু জরুরি সূত্র আর মূল ভাবগুলো একসাথে দেওয়া আছে।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-rose">মি</div>
+                <div>
+                  <div class="testimonial-name">মিথিলা রহমান</div>
+                  <div class="testimonial-meta">ক্লাস ৮ · সিলেট</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                ফ্ল্যাশ কার্ড রিভিউ ফিচারটা আমার সবচেয়ে প্রিয়। ইংরেজি গ্রামারের নিয়মগুলো আগে বারবার ভুলে যেতাম, এখন ঠিক সময়ে রিভিশন হয়ে যায়।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-amber">সা</div>
+                <div>
+                  <div class="testimonial-name">সাকিব আল হাসান</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৭</span> · খুলনা</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                “ভুলের খাতা” অপশনটা অসাধারণ! পরীক্ষায় কোন প্রশ্নটা কেন ভুল হলো, তার পরিষ্কার ব্যাখ্যা এক জায়গায় থাকায় একই ভুল আর হয় না।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-violet">ফা</div>
+                <div>
+                  <div class="testimonial-name">ফারিয়া তাসনিম</div>
+                  <div class="testimonial-meta">অনার্স প্রথম বর্ষ · বরিশাল</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                বাসে বা হাঁটার সময় কানে শুনে চ্যাপ্টারের সারাংশ ঝালাই করে নেওয়া যায়। ট্রান্সক্রিপ্ট থাকায় পরে মিলিয়ে পড়তেও সুবিধা হয়।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-blue">মে</div>
+                <div>
+                  <div class="testimonial-name">মেহেদী হাসান</div>
+                  <div class="testimonial-meta"><span class="en">SSC ২০২৬</span> · কুমিল্লা</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                বাংলা ব্যাকরণ আর সাহিত্যের ভাব এত সহজ বাংলায় আগে কোথাও দেখিনি। পড়তে গিয়ে কোনো চাপ মনে হয় না, বরং আত্মবিশ্বাস বাড়ে।
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Row 2: Left-to-Right (7 unique cards duplicated for seamless loop) -->
+        <div class="marquee-row row-ltr">
+          <div class="marquee-track" id="marqueeTrack2">
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-teal">জ</div>
+                <div>
+                  <div class="testimonial-name">জান্নাতুল ফেরদৌস</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৬</span> · ময়মনসিংহ</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                কলেজের পড়া আর প্রাইভেটের মাঝে নিজের মতো করে পড়ার সময় বের করা কঠিন ছিল। প্রস্তুতির শিডিউল আমার সময় অনুযায়ী কাজগুলো ভাগ করে দেয়।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-violet">আ</div>
+                <div>
+                  <div class="testimonial-name">আসিফ মাহমুদ</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৭</span> · রংপুর</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                রাত জেগে পড়তে গিয়ে কোনো টপিক না বুঝলে সাথে সাথে <span class="en">AI</span> টিউটরকে জিজ্ঞেস করি। উদাহরণ দিয়ে বুঝিয়ে দেওয়ায় আর কারও জন্য অপেক্ষা করতে হয় না।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-amber">না</div>
+                <div>
+                  <div class="testimonial-name">নাফিসা করিম</div>
+                  <div class="testimonial-meta"><span class="en">SSC ২০২৬</span> · ঢাকা</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                <span class="en">MCQ</span> অনুশীলন করার পর সাথে সাথে অগ্রগতির চার্ট দেখতে খুব ভালো লাগে। নিজেই বুঝতে পারি কোন বিষয়ে আরও সময় দিতে হবে।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-blue">শা</div>
+                <div>
+                  <div class="testimonial-name">শাওন চৌধুরী</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৬</span> · চট্টগ্রাম</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                মোবাইলেই পুরো প্রস্তুতি নেওয়া যায় বলে ল্যাপটপের দরকার পড়ে না। ইন্টারফেসটা এত পরিচ্ছন্ন যে পড়ায় মনোযোগ ধরে রাখা সহজ হয়।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-rose">স</div>
+                <div>
+                  <div class="testimonial-name">সুমাইয়া আক্তার</div>
+                  <div class="testimonial-meta">ক্লাস ৮ · গাজীপুর</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                লগইন বা ক্রেডিট কার্ড ছাড়াই ডেমো ঘুরে দেখতে পেরেছি। প্রথম দিন থেকেই মনে হয়েছে এটি আমাদের শিক্ষার্থীদের কথা ভেবেই তৈরি।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-indigo">ই</div>
+                <div>
+                  <div class="testimonial-name">ইমরান হোসেন</div>
+                  <div class="testimonial-meta"><span class="en">HSC ২০২৬</span> · বগুড়া</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                মুখস্থ করার বদলে বুঝে পড়ার অভ্যাস তৈরি হয়েছে প্রস্তুতি ব্যবহার করে। ইংরেজি <span class="en">Grammar Essentials</span> বইটা দারুণ গুছানো।
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-head">
+                <div class="testimonial-avatar av-teal">মা</div>
+                <div>
+                  <div class="testimonial-name">মাহমুদা সুলতানা</div>
+                  <div class="testimonial-meta"><span class="en">SSC ২০২৭</span> · যশোর</div>
+                </div>
+              </div>
+              <div class="testimonial-stars" aria-label="৫ এর মধ্যে ৫ স্টার">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="testimonial-text">
+                একটি টপিক একবারে শেখার পদ্ধতিটা খুব কার্যকর। ছোট ছোট কুইজ দিয়ে যাচাই করে নিলে পড়াটা দীর্ঘদিন মনে থাকে।
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. FAQ Section (Enhanced)
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-left reveal reveal-left">
+          <div class="eyebrow">মনে প্রশ্ন আছে?</div>
+          <h2 class="heading-lg">
+            জেনে নিন,<br />
+            নিশ্চিন্তে শুরু করুন।
+          </h2>
+          <p class="lead">
+            আরও কিছু জানতে চাইলে<br />
+            <a href="login.html" class="btn-link-arrow">আমাদের লিখুন।</a>
+          </p>
+        </div>
+
+        <div class="faq-list" role="region" aria-label="সচরাচর জিজ্ঞাসিত প্রশ্ন">
+          <!-- FAQ 1 -->
+          <div class="faq-item is-open reveal stagger-1">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="true"
+              aria-controls="faq-panel-1"
+              id="faq-btn-1"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০১</span>
+                <i data-lucide="help-circle" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">প্রস্তুতি কার জন্য?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  প্রস্তুতি মূলত ক্লাস ৮, <span class="en">SSC</span>, <span class="en">HSC</span> এবং অনার্স পর্যায়ের শিক্ষার্থীদের জন্য তৈরি, যারা মুখস্থের বদলে বুঝে পড়তে ও নিজের গতিতে পরীক্ষার প্রস্তুতি গুছিয়ে নিতে চান।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item reveal stagger-2">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+              id="faq-btn-2"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০২</span>
+                <i data-lucide="wallet" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">ফ্রি শুরু করতে কী লাগবে?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  কোনো ক্রেডিট কার্ড, পেমেন্ট বা ফোন নম্বর ভেরিফিকেশনের প্রয়োজন নেই। সরাসরি ডেমো অ্যাকাউন্ট দিয়ে পড়া, অনুশীলন ও <span class="en">AI</span> টিউটর ঘুরে দেখতে পারবেন।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item reveal stagger-3">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+              id="faq-btn-3"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০৩</span>
+                <i data-lucide="sparkles" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">আমার পরীক্ষার ফল কীভাবে হিসাব হয়?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  প্রতিটি <span class="en">MCQ</span> ও সৃজনশীল অনুশীলনের পর সঠিক উত্তর, সময় ও ভুলের ধরন বিশ্লেষণ করে আপনার অগ্রগতি হিসাব করা হয় এবং ভুলের খাতায় ব্যাখ্যা সংরক্ষিত থাকে।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item reveal stagger-4">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+              id="faq-btn-4"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০৪</span>
+                <i data-lucide="book-open" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">ওয়ান শট বই কি ডাউনলোড করা যাবে?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  ডেমো সংস্করণে বাংলা, ইংরেজি ও <span class="en">ICT</span> ওয়ান শট বইয়ের ফ্রি নমুনা প্রিভিউ অনলাইনে পড়া যাবে। পরবর্তী পূর্ণ সংস্করণে অফলাইন রিভিশনের সুবিধাও যুক্ত হবে।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item reveal stagger-5">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+              id="faq-btn-5"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০৫</span>
+                <i data-lucide="shield-check" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">অভিভাবক কি আমার সবকিছু দেখতে পাবেন?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  অভিভাবক ভিউতে কেবল আপনার পড়ার ধারাবাহিকতা ও সার্বিক অগ্রগতির সারাংশ দেখানো হয়, যাতে অপ্রয়োজনীয় চাপ ছাড়া সহায়তা পাওয়া যায়।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item reveal stagger-6">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-6"
+              id="faq-btn-6"
+            >
+              <span class="faq-trigger-left">
+                <span class="faq-num">০৬</span>
+                <i data-lucide="smartphone" class="faq-icon" aria-hidden="true"></i>
+                <span class="faq-question">মোবাইলে ব্যবহার করা যাবে?</span>
+              </span>
+              <span class="faq-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  হ্যাঁ, প্রস্তুতি সম্পূর্ণ মোবাইল-বান্ধব। যেকোনো স্মার্টফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজার থেকে স্বাচ্ছন্দ্যে ব্যবহার করতে পারবেন।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         12. CTA Band (with Custom Dropdown)
+         ==================================================================== -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div class="reveal">
+          <div class="cta-eyebrow">আজকের একটু চেষ্টা, আগামীকালের আত্মবিশ্বাস।</div>
+          <h2 class="cta-title">আপনার প্রস্তুতি শুরু হোক আজই।</h2>
+        </div>
+
+        <div class="cta-controls reveal stagger-2">
+          <!-- Reusable Custom Dropdown Component -->
+          <div class="custom-select" data-custom-select data-name="ctaClass">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="আপনার ক্লাস/পরীক্ষা বেছে নিন"
+            >
+              <span class="custom-select-value">
+                <i data-lucide="graduation-cap"></i>
+                <span class="custom-select-text">আপনার ক্লাস বেছে নিন</span>
+              </span>
+              <i data-lucide="chevron-down" class="custom-select-chevron"></i>
+            </button>
+            <ul class="custom-select-panel" role="listbox" tabindex="-1">
+              <li class="custom-select-option" role="option" data-value="ক্লাস ৮" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="book-open"></i>
+                  <span>ক্লাস ৮</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option" role="option" data-value="SSC" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="award"></i>
+                  <span><span class="en">SSC</span> (মাধ্যমিক)</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option is-selected" role="option" data-value="HSC" aria-selected="true">
+                <span class="option-left">
+                  <i data-lucide="graduation-cap"></i>
+                  <span><span class="en">HSC</span> (উচ্চ মাধ্যমিক)</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+              <li class="custom-select-option" role="option" data-value="অনার্স" aria-selected="false">
+                <span class="option-left">
+                  <i data-lucide="sparkles"></i>
+                  <span>অনার্স</span>
+                </span>
+                <i data-lucide="check" class="option-check"></i>
+              </li>
+            </ul>
+          </div>
+
+          <a href="demo.html" class="btn btn-white btn-lg">আমার প্রস্তুতি সাজাই</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       13. Footer
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <i data-lucide="book-open"></i>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">প্রস্তুতি</span>
+              <span class="brand-tagline">শিখি। বুঝি। এগিয়ে যাই।</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            শেখা হোক সহজ, প্রস্তুতি হোক নিজের মতো। আপনার প্রতিদিনের পড়াশোনার ছোট্ট সঙ্গী।
+          </p>
+          <p class="footer-credit">
+            <span class="en">Biswas IT Firm</span>-এর একটি উদ্যোগ
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">প্রস্তুতির সাথে</h3>
+          <ul class="footer-links">
+            <li><a href="login.html">আমার ড্যাশবোর্ড</a></li>
+            <li><a href="#books">ওয়ান শট বই</a></li>
+            <li><a href="#features">প্ল্যানসমূহ</a></li>
+            <li><a href="#ai-tutor"><span class="en">AI</span> টিউটর</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">জানতে চান?</h3>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">আমাদের গল্প</a></li>
+            <li><a href="login.html">যোগাযোগ</a></li>
+            <li><a href="#faq">সাধারণ প্রশ্ন</a></li>
+            <li><a href="#faq">অভিভাবক ভিউ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">আমাদের অঙ্গীকার</h3>
+          <ul class="footer-links">
+            <li><a href="login.html">গোপনীয়তা নীতি</a></li>
+            <li><a href="login.html">ব্যবহারের শর্ত</a></li>
+            <li><a href="#subjects">ডেমোর বিস্তারিত</a></li>
+            <li><a href="login.html">মেন্টর প্যানেল</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ২০২৬ প্রস্তুতি · সর্বস্বত্ব সংরক্ষিত</span>
+
+        <!-- 3D Squircle Social Icons -->
+        <div class="social-row" aria-label="সামাজিক যোগাযোগ মাধ্যম">
+          <a href="#top" class="social-tile tile-white" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" />
+              <path fill="#ffffff" d="M15.4 13.4l.4-2.6h-2.5V9.1c0-.7.3-1.4 1.4-1.4h1.1V5.5s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4v1.9H8.2v2.6h2.3V20h2.8v-6.6h2.1z" />
+            </svg>
+          </a>
+          <a href="#top" class="social-tile tile-instagram" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="2" />
+              <circle cx="12" cy="12" r="4.2" stroke="#ffffff" stroke-width="2" />
+              <circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff" />
+            </svg>
+          </a>
+          <a href="#top" class="social-tile tile-linkedin" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#ffffff" d="M6.9 8.8a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM5.4 10.2h3v8.4h-3v-8.4Zm4.8 0h2.9v1.1h.1c.4-.8 1.4-1.4 2.8-1.4 3 0 3.5 1.9 3.5 4.4v4.3h-3v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-3v-8.4Z" />
+            </svg>
+          </a>
+          <a href="#top" class="social-tile tile-twitter" aria-label="Twitter" title="Twitter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#ffffff" d="M21 6.6c-.7.3-1.4.5-2.1.6.8-.5 1.3-1.2 1.6-2-.7.4-1.5.7-2.4.9-.7-.7-1.7-1.2-2.8-1.2-2.1 0-3.7 1.7-3.7 3.7 0 .3 0 .6.1.8-3.1-.1-5.8-1.6-7.6-3.9-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.4 1.7 3.1-.6 0-1.2-.2-1.7-.5v.1c0 1.8 1.3 3.3 3 3.6-.3.1-.6.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.8 2.6 3.5 2.6-1.3 1-2.9 1.6-4.6 1.6-.3 0-.6 0-.9-.1 1.7 1.1 3.6 1.7 5.7 1.7 6.9 0 10.6-5.7 10.6-10.6v-.5c.7-.5 1.4-1.2 1.9-2Z" />
+            </svg>
+          </a>
+          <a href="#top" class="social-tile tile-white" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#FF0000" />
+              <polygon points="10,9 16,12 10,15" fill="#ffffff" />
+            </svg>
+          </a>
+        </div>
+
+        <span class="footer-made">
+          <span>বাংলাদেশের শিক্ষার্থীদের জন্য</span>
+          <i data-lucide="heart" aria-hidden="true"></i>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="sparkles" aria-hidden="true"></i>
+    <span id="toastMessage">বার্তা</span>
+  </div>
+
+  <!-- Libraries via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
